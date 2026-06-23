@@ -36,7 +36,7 @@ hard quality questions live today.
 | # | Project | What it proves | Status |
 |---|---------|----------------|--------|
 | **1** | [**Grounded RAG QA + Quality Eval Harness**](./01-grounded-rag-qa) | Retrieval-augmented QA end to end, plus the eval layer that catches grounding failures accuracy hides — now also run on the real **2WikiMultiHop** benchmark | **Keystone — built + benchmarked** |
-| 2 | [Knowledge-Graph-Grounded QA](./02-kg-grounded-qa) | Entity/relation extraction → KG → subgraph retrieval; graph-grounded vs text-only on multi-hop questions | Design + roadmap |
+| 2 | [Knowledge-Graph-Grounded QA](./02-kg-grounded-qa) | Entity/relation extraction → KG → subgraph retrieval; graph-grounded vs text-only on multi-hop, with a gold-triple ceiling and an extraction-tax measurement | **Built** |
 | 3 | [Serving & Latency Study](./03-serving-latency-study) | Quantization + KV-cache → throughput/latency under load, plotted against quality | Design + roadmap |
 
 Read them in that order. **Project 1 is the one to read if you read only one** — it

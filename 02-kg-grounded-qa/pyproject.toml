@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kgqa"
+version = "0.1.0"
+description = "Knowledge-graph-grounded multi-hop QA, compared against text-only RAG on 2WikiMultiHop."
+readme = "README.md"
+requires-python = ">=3.10"
+# groundedrag (Project 1) is a sibling project; install it editable, see requirements.txt.
+dependencies = ["networkx>=3.0", "spacy>=3.7"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+kgqa = "kgqa.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "../01-grounded-rag-qa/src"]
+testpaths = ["tests"]

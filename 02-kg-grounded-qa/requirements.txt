@@ -1,0 +1,13 @@
+# kgqa builds on Project 1's `groundedrag` package and reuses its neural generator,
+# 2WikiMultiHop loader, and metrics. Install order:
+#
+#   pip install -e ../01-grounded-rag-qa          # the groundedrag package
+#   pip install -r ../01-grounded-rag-qa/requirements-neural.txt
+#   pip install -r requirements.txt               # this file
+#   python -m spacy download en_core_web_sm        # the extractor's parser
+#
+# Or, without installing groundedrag, just put both src dirs on PYTHONPATH:
+#   PYTHONPATH=../01-grounded-rag-qa/src:src python -m kgqa.cli ...
+
+networkx>=3.0
+spacy>=3.7

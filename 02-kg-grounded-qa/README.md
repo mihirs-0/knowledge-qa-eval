@@ -1,119 +1,135 @@
 # Project 2 — Knowledge-Graph-Grounded QA
 
-> **Status: design + roadmap.** This README is the full design; implementation is the
-> next build after Project 1. It is written to be browsable and to be built from, not to
-> claim work that isn't here yet. Project 1 (the keystone) is the one that's implemented
-> end-to-end.
+> **Built.** Entity/relation extraction → a per-question knowledge graph → subgraph
+> retrieval → answering, compared head-to-head against text-only RAG on **2WikiMultiHop**,
+> with a gold-triple ceiling and an extracted-triple real number. This grew directly out
+> of Move 1's finding that single-step NLI can't verify multi-hop grounding — a graph
+> makes the hops explicit and checkable.
 
 > **The gap it closes.** "ML systems over graph data" and "knowledge extraction over
-> semi-structured / unstructured feeds." Project 1 grounds answers in *passages*; this
-> project grounds them in a *structured knowledge graph* and measures when that helps.
+> unstructured feeds." Project 1 grounds answers in passages; this grounds them in a
+> structured graph and **measures where that helps**.
 
-| Maps to this requirement | How |
-|--------------------------|-----|
-| ML systems over graph data | a knowledge graph + subgraph retrieval for QA |
-| Knowledge extraction from unstructured feeds | entity/relation extraction → triples |
-| Evaluation (the through-line) | reuses Project 1's faithfulness/citation harness to compare graph vs text grounding |
-
----
-
-## The question this project answers
-
-Text RAG (Project 1) retrieves *passages*. It is strong on single-hop, locally-stated
-facts and weak when an answer requires **composing facts that never co-occur in one
-passage** — multi-hop questions like *"What is the nationality of the person who founded
-the field Claude Shannon is known for?"* No single passage states that; you have to
-traverse `Shannon —founded→ information theory` and `Shannon —nationality→ American`.
-
-A knowledge graph makes that traversal explicit. The project's thesis, and its
-evaluation, is precisely about **where graph grounding beats text-only RAG and where it
-doesn't** — because "use a knowledge graph" is only a good idea where it measurably pays
-off, and an evaluation-first portfolio should prove that rather than assume it.
+| Maps to this requirement | Where |
+|--------------------------|-------|
+| ML systems over graph data | a knowledge graph + subgraph retrieval (`graph/`) |
+| Knowledge extraction from unstructured text | dependency-based open IE (`extract/`) |
+| Evaluation (the through-line) | the measured graph-vs-text comparison + path faithfulness (`eval/`) |
 
 ---
 
-## Design
+## The question, and the discipline
 
-```
-unstructured text ──extract──► (entity, relation, entity) triples ──► knowledge graph
-                                                                          │
-question ──entity-link──► seed entities ──subgraph retrieval──► subgraph + supporting text
-                                                                          │
-                                                                          ▼
-                                                            grounded answer + provenance
-                                                                          │
-                                                              ┌───────────┴───────────┐
-                                                              │  reuse Project 1 eval  │
-                                                              │  graph-grounded  vs    │
-                                                              │  text-only RAG         │
-                                                              └────────────────────────┘
-```
+The hypothesis under test is **not** "graphs are better." It is: *where does graph
+grounding beat text-only RAG, and by how much, as a function of hops and extraction
+quality?* The result is the measured comparison, whichever way it falls — including
+"helps a lot with perfect triples, much less with a generic extractor," which is what the
+data shows.
 
-### Stage 1 — Knowledge extraction (unstructured → triples)
+The experiment runs **three systems on the same questions with the same generator**
+(FLAN-T5-large), so any difference is the context representation, not the model:
 
-Turn free text into `(head, relation, tail)` triples. Two complementary extractors so
-the graph isn't hostage to one method:
+| System | Context the generator reads |
+|--------|------------------------------|
+| `text` | raw passages, dense-retrieved + reranked (Move 1) |
+| `graph_gold` | subgraph from 2Wiki's **gold** triples — the ceiling |
+| `graph_extracted` | subgraph from triples **extracted** from the passages — the real number |
 
-- **Schema-guided extraction** for a closed relation set (e.g. `founded`, `nationality`,
-  `field_of_work`) — high precision, prompt- or model-driven, easy to evaluate.
-- **Open information extraction** for the long tail of relations — higher recall, noisier,
-  needs canonicalization.
+The `graph_gold` − `graph_extracted` gap is the **extraction tax**. Running both is the
+move that signals taste: without the gold ceiling you cannot tell "graph grounding doesn't
+help" from "my extractor is bad."
 
-Then **entity resolution / canonicalization** (alias merging, disambiguation) so
-`"Einstein"`, `"A. Einstein"`, and `"Albert Einstein"` are one node. This is where most
-KG quality is won or lost, so it gets a real evaluation: precision/recall of extracted
-triples against a labelled gold set.
-
-### Stage 2 — Graph construction & storage
-
-Triples → a property graph. Start with an in-memory `networkx` graph for the demo (mirrors
-Project 1's "runs anywhere" stance); document the path to a real graph store (Neo4j /
-a triplestore) and to graph-native indices for neighborhood queries at scale.
-
-### Stage 3 — Subgraph retrieval & answering
-
-1. **Entity-link** the question to seed nodes.
-2. **Retrieve a subgraph** around the seeds (k-hop neighborhood, or a learned/scored path
-   search for multi-hop questions).
-3. **Answer** from a *hybrid* context: the retrieved subgraph (as linearized triples) plus
-   the supporting source sentences for each edge — so the answer keeps **passage-level
-   provenance** and stays compatible with Project 1's citation metric.
-
-### Stage 4 — Evaluation (the point)
-
-Reuse Project 1's harness almost wholesale. The comparison is the deliverable:
-
-| System | Grounding source |
-|--------|------------------|
-| Text-only RAG (Project 1) | retrieved passages |
-| Graph-grounded QA (this project) | retrieved subgraph + supporting sentences |
-
-Both scored on the **same four axes** (correctness, faithfulness, citations, abstention),
-**sliced by hop count**. The expected, and to-be-measured, finding: graph grounding's
-advantage is small on single-hop and grows with hops — and where it doesn't, that's a
-finding too. Plus a graph-specific metric: **path faithfulness** — is every edge in the
-answer's supporting path backed by a real extracted triple with a real source sentence?
+**Results table (overall, by hop, by question type, plus path-faithfulness):**
+[**docs/RESULTS.md**](docs/RESULTS.md). The headline is large and honest in both
+directions — graph grounding with perfect triples helps enormously on the compositional
+multi-hop questions text RAG struggles with, and a generic off-the-shelf extractor pays a
+steep tax that quantifies exactly how much engineering stands between the method and a
+deployable system.
 
 ---
 
-## Planned layout
+## Path faithfulness — the Move 1 → Move 2 payoff
+
+Move 1 found that single-step NLI can't verify a compositional multi-hop answer (correct
+answers scored ~0 entailment) because the hops are implicit in free text. The graph fixes
+this. Every edge carries the **source sentence** that asserts it, so grounding is checked
+*per hop*:
+
+> locate the answer in the subgraph → find a path from a question entity to it → confirm
+> every edge on that path is backed by a real source sentence.
+
+That is the verification NLI couldn't do, and it's why this project is the right sequel to
+Move 1 rather than a standalone. Design: [docs/GRAPH_RETRIEVAL.md](docs/GRAPH_RETRIEVAL.md).
+
+---
+
+## Run it
+
+```bash
+# from the repo root — both projects share code, so put both src dirs on the path
+pip install -r 01-grounded-rag-qa/requirements-neural.txt
+pip install -r 02-kg-grounded-qa/requirements.txt
+python -m spacy download en_core_web_sm
+
+cd 02-kg-grounded-qa
+PYTHONPATH=../01-grounded-rag-qa/src:src python -m kgqa.cli \
+    --limit 120 --systems text,graph_gold,graph_extracted \
+    --out results/comparison.json
+```
+
+Tests (synthetic triples + spaCy, no generator, fast):
+
+```bash
+PYTHONPATH=../01-grounded-rag-qa/src:src python -m pytest -q
+```
+
+---
+
+## Architecture
 
 ```
-02-kg-grounded-qa/
-├── src/kgqa/
-│   ├── extract/      schema-guided + open IE → triples; entity resolution
-│   ├── graph/        graph build, storage adapter, k-hop + path retrieval
-│   ├── link/         question → seed-entity linking
-│   ├── answer/       hybrid subgraph+text grounded generation (provenance-preserving)
-│   └── eval/         thin layer over Project 1's harness + path-faithfulness metric
-├── data/sample/      tiny text corpus + gold triples + multi-hop QA set
-└── docs/             EXTRACTION.md · GRAPH_RETRIEVAL.md · RESULTS.md
+2Wiki question + its 10 passages + gold triples
+        │
+        ├── text  ─────────► dense retrieve + rerank passages ─┐
+        │                                                       │   same
+        ├── graph_gold ────► graph(gold triples) ──┐            ├── generator ──► answer
+        │                                           ├─ subgraph ─┘   (FLAN-T5-large)
+        └── graph_extracted ► extract → graph ──────┘  retrieval
+                                                        + linearize
+                                                              │
+                                                              ▼
+                                                   path faithfulness (per-hop grounding)
 ```
 
-## Why it's sequenced after Projects 1 and 3
+Built on Project 1: `groundedrag`'s generator, retrieval, 2Wiki loader, and metrics are
+reused wholesale; the graph layer is the only new code.
 
-Per the role's priorities, this gap is real but the most expensive to fake well, and
-Project 1 alone is the interview-earning artifact. So this is designed in full here and
-implemented after the keystone (Project 1) and the serving study (Project 3). Building it
-on top of Project 1's eval harness — rather than as a standalone — is what keeps the
-comparison honest and the portfolio coherent.
+```
+src/kgqa/
+├── dataset.py        2Wiki → KGExample (passages + gold triples + provenance + hop count)
+├── schema.py         Triple (with source-sentence provenance), KGExample
+├── extract/
+│   └── spacy_ie.py   dependency-based open IE (the 'real' triples)
+├── graph/
+│   ├── build.py      triples → networkx MultiDiGraph (light entity resolution)
+│   └── retrieve.py   entity-link → k-hop subgraph
+├── answer/
+│   ├── linearize.py  subgraph → context the generator reads
+│   └── pipeline.py   GraphGroundedQA + TextRAG, sharing one generator
+└── eval/
+    ├── compare.py            run the systems, slice by hop / type
+    └── path_faithfulness.py  per-hop, provenance-verified grounding
+```
+
+---
+
+## What's real vs demo-scale
+
+- **Real:** the full three-way comparison over 2WikiMultiHop with a real generator, real
+  gold triples, and a real (if generic) extractor; per-hop path faithfulness; results in
+  `results/comparison.json`.
+- **Demo-scale, documented:** per-question graphs (not one global KG); light
+  normalized-name entity resolution rather than full disambiguation; an off-the-shelf
+  spaCy extractor rather than a tuned relation model. [docs/EXTRACTION.md](docs/EXTRACTION.md)
+  states each simplification and why it doesn't change the conclusion (the gold ceiling
+  guards the interpretation).
