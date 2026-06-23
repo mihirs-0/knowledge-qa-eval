@@ -1,0 +1,4 @@
+# Distributed ingestion job (src/groundedrag/ingest/spark_ingest.py).
+-r requirements.txt
+pyspark>=3.4
+sentence-transformers>=2.7   # only needed when running ingestion with --embed

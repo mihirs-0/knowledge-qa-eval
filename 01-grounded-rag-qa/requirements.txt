@@ -1,0 +1,12 @@
+# Core dependencies — enough to run the full pipeline, the eval harness, the case study,
+# and the tests on the LEXICAL backend with no model downloads.
+pyyaml>=6.0
+numpy>=1.24
+
+# Notes:
+# * The lexical backend (default) needs nothing beyond the standard library + the two
+#   packages above (numpy is only used by the vector-index fallback and tests).
+# * The neural backend and the Spark ingestion job have their own requirement files so
+#   the default install stays small:
+#       requirements-neural.txt   -> sentence-transformers, transformers, torch, faiss
+#       requirements-spark.txt    -> pyspark

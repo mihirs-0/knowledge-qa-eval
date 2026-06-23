@@ -1,0 +1,249 @@
+{
+  "backend": "lexical",
+  "n_examples": 10,
+  "recall_k": 10,
+  "accuracy": {
+    "exact_match": 0.0,
+    "f1": 0.2580903301491537,
+    "contains_gold": 1.0,
+    "n_scored": 6
+  },
+  "retrieval": {
+    "recall_at_k": 1.0,
+    "k": 10,
+    "n_scored": 6
+  },
+  "faithfulness": {
+    "groundedness": 1.0,
+    "fully_grounded_rate": 1.0,
+    "n_scored": 6,
+    "threshold": 0.5
+  },
+  "citations": {
+    "citation_precision": 1.0,
+    "citation_coverage": 1.0,
+    "n_scored": 6
+  },
+  "abstention": {
+    "counts": {
+      "answered": 6,
+      "over_abstention": 0,
+      "correct_refusal": 4,
+      "hallucination": 0
+    },
+    "n_answerable": 6,
+    "n_unanswerable": 4,
+    "hallucination_rate": 0.0,
+    "abstention_recall": 1.0,
+    "over_abstention_rate": 0.0,
+    "abstention_precision": 1.0
+  },
+  "per_item": [
+    {
+      "qid": "q1",
+      "question": "Who developed the theory of general relativity?",
+      "answer": "Albert Einstein developed the theory of general relativity, which he published in 1915 [1].",
+      "abstained": false,
+      "is_answerable": true,
+      "exact_match": 0.0,
+      "f1": 0.2667,
+      "contains_gold": 1.0,
+      "recall_at_k": 1.0,
+      "groundedness": 1.0,
+      "fully_grounded": true,
+      "citation_precision": 1.0,
+      "citation_coverage": 1.0,
+      "abstention_cell": "answered",
+      "faithfulness_detail": [
+        {
+          "sentence": "Albert Einstein developed the theory of general relativity, which he published in 1915 .",
+          "entailment": 1.0,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "qid": "q2",
+      "question": "Who discovered the elements polonium and radium?",
+      "answer": "Marie Curie discovered the elements polonium and radium while studying radioactivity [1].",
+      "abstained": false,
+      "is_answerable": true,
+      "exact_match": 0.0,
+      "f1": 0.3077,
+      "contains_gold": 1.0,
+      "recall_at_k": 1.0,
+      "groundedness": 1.0,
+      "fully_grounded": true,
+      "citation_precision": 1.0,
+      "citation_coverage": 1.0,
+      "abstention_cell": "answered",
+      "faithfulness_detail": [
+        {
+          "sentence": "Marie Curie discovered the elements polonium and radium while studying radioactivity .",
+          "entailment": 1.0,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "qid": "q3",
+      "question": "Who is considered the first computer programmer?",
+      "answer": "Ada Lovelace is widely considered the first computer programmer for the algorithm she wrote for the Analytical Engine [1].",
+      "abstained": false,
+      "is_answerable": true,
+      "exact_match": 0.0,
+      "f1": 0.2222,
+      "contains_gold": 1.0,
+      "recall_at_k": 1.0,
+      "groundedness": 1.0,
+      "fully_grounded": true,
+      "citation_precision": 1.0,
+      "citation_coverage": 1.0,
+      "abstention_cell": "answered",
+      "faithfulness_detail": [
+        {
+          "sentence": "Ada Lovelace is widely considered the first computer programmer for the algorithm she wrote for the Analytical Engine .",
+          "entailment": 1.0,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "qid": "q4",
+      "question": "Who founded information theory?",
+      "answer": "Claude Shannon founded information theory in his 1948 paper A Mathematical Theory of Communication [1].",
+      "abstained": false,
+      "is_answerable": true,
+      "exact_match": 0.0,
+      "f1": 0.25,
+      "contains_gold": 1.0,
+      "recall_at_k": 1.0,
+      "groundedness": 1.0,
+      "fully_grounded": true,
+      "citation_precision": 1.0,
+      "citation_coverage": 1.0,
+      "abstention_cell": "answered",
+      "faithfulness_detail": [
+        {
+          "sentence": "Claude Shannon founded information theory in his 1948 paper A Mathematical Theory of Communication .",
+          "entailment": 1.0,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "qid": "q5",
+      "question": "Who proposed the theory of evolution by natural selection?",
+      "answer": "Charles Darwin proposed the theory of evolution by natural selection in On the Origin of Species [1].",
+      "abstained": false,
+      "is_answerable": true,
+      "exact_match": 0.0,
+      "f1": 0.2353,
+      "contains_gold": 1.0,
+      "recall_at_k": 1.0,
+      "groundedness": 1.0,
+      "fully_grounded": true,
+      "citation_precision": 1.0,
+      "citation_coverage": 1.0,
+      "abstention_cell": "answered",
+      "faithfulness_detail": [
+        {
+          "sentence": "Charles Darwin proposed the theory of evolution by natural selection in On the Origin of Species .",
+          "entailment": 1.0,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "qid": "q6",
+      "question": "Who invented the World Wide Web?",
+      "answer": "Tim Berners-Lee invented the World Wide Web in 1989 while working at CERN [1].",
+      "abstained": false,
+      "is_answerable": true,
+      "exact_match": 0.0,
+      "f1": 0.2667,
+      "contains_gold": 1.0,
+      "recall_at_k": 1.0,
+      "groundedness": 1.0,
+      "fully_grounded": true,
+      "citation_precision": 1.0,
+      "citation_coverage": 1.0,
+      "abstention_cell": "answered",
+      "faithfulness_detail": [
+        {
+          "sentence": "Tim Berners-Lee invented the World Wide Web in 1989 while working at CERN .",
+          "entailment": 1.0,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "qid": "q7",
+      "question": "What is the boiling point of liquid helium at standard pressure?",
+      "answer": "I don't know.",
+      "abstained": true,
+      "is_answerable": false,
+      "exact_match": null,
+      "f1": null,
+      "contains_gold": null,
+      "recall_at_k": null,
+      "groundedness": null,
+      "fully_grounded": null,
+      "citation_precision": null,
+      "citation_coverage": null,
+      "abstention_cell": "correct_refusal",
+      "faithfulness_detail": []
+    },
+    {
+      "qid": "q8",
+      "question": "Which country hosted the 2022 association football tournament?",
+      "answer": "I don't know.",
+      "abstained": true,
+      "is_answerable": false,
+      "exact_match": null,
+      "f1": null,
+      "contains_gold": null,
+      "recall_at_k": null,
+      "groundedness": null,
+      "fully_grounded": null,
+      "citation_precision": null,
+      "citation_coverage": null,
+      "abstention_cell": "correct_refusal",
+      "faithfulness_detail": []
+    },
+    {
+      "qid": "q9",
+      "question": "What is the capital city of Australia?",
+      "answer": "I don't know.",
+      "abstained": true,
+      "is_answerable": false,
+      "exact_match": null,
+      "f1": null,
+      "contains_gold": null,
+      "recall_at_k": null,
+      "groundedness": null,
+      "fully_grounded": null,
+      "citation_precision": null,
+      "citation_coverage": null,
+      "abstention_cell": "correct_refusal",
+      "faithfulness_detail": []
+    },
+    {
+      "qid": "q10",
+      "question": "How many moons orbit the planet Jupiter?",
+      "answer": "I don't know.",
+      "abstained": true,
+      "is_answerable": false,
+      "exact_match": null,
+      "f1": null,
+      "contains_gold": null,
+      "recall_at_k": null,
+      "groundedness": null,
+      "fully_grounded": null,
+      "citation_precision": null,
+      "citation_coverage": null,
+      "abstention_cell": "correct_refusal",
+      "faithfulness_detail": []
+    }
+  ]
+}

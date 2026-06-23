@@ -1,0 +1,8 @@
+# Neural backend: dense retrieval + cross-encoder reranking + FLAN-T5 generation + NLI
+# faithfulness. Install on top of requirements.txt to run `backend: neural`.
+-r requirements.txt
+torch>=2.1
+transformers>=4.40
+sentence-transformers>=2.7
+huggingface_hub>=0.20   # the bench downloads 2WikiMultiHop dev.json via hf_hub_download
+faiss-cpu>=1.7   # optional; the VectorIndex falls back to exact NumPy search without it

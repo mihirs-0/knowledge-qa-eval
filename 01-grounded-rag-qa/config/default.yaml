@@ -1,0 +1,38 @@
+# Default configuration for the Grounded RAG QA system.
+#
+# `backend: lexical` runs the entire pipeline + eval harness with ZERO model downloads
+# (TF-IDF retrieval, extractive generation, lexical-entailment grounding). This is the
+# config the demo, the tests, and the headline case study all run against, so the repo
+# is reproducible on any machine in seconds.
+#
+# Switch to `backend: neural` (and `pip install -r requirements-neural.txt`) to run the
+# real components: a dense retriever, a cross-encoder reranker, a FLAN-T5 generator, and
+# an NLI-based faithfulness model. The interfaces and the eval harness are identical —
+# only the components change.
+
+backend: lexical
+
+corpus_path: data/sample/corpus.jsonl
+qa_path: data/sample/qa.jsonl
+index_dir: artifacts/index
+
+retriever:
+  top_k: 20                 # first-stage candidate pool (recall-oriented)
+  embedding_model: sentence-transformers/all-MiniLM-L6-v2   # used only by the neural backend
+  normalize: true
+
+reranker:
+  enabled: true
+  top_k: 5                  # passages kept after reranking and shown to the generator
+  model: cross-encoder/ms-marco-MiniLM-L-6-v2              # used only by the neural backend
+
+generator:
+  model: google/flan-t5-base                              # ties to prior FLAN-T5 work
+  max_input_tokens: 1024
+  max_new_tokens: 128
+  abstain_threshold: 0.30   # below this evidence-coverage, the system says "I don't know."
+
+eval:
+  faithfulness_threshold: 0.50   # entailment prob above which a claim counts as grounded
+  recall_k: 10
+  nli_model: cross-encoder/nli-deberta-v3-base            # used only by the neural backend

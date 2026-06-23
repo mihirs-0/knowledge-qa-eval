@@ -1,0 +1,10 @@
+{"qid": "q1", "question": "Who developed the theory of general relativity?", "answers": ["Albert Einstein"], "gold_passage_ids": ["einstein::0"], "is_answerable": true}
+{"qid": "q2", "question": "Who discovered the elements polonium and radium?", "answers": ["Marie Curie"], "gold_passage_ids": ["curie::0"], "is_answerable": true}
+{"qid": "q3", "question": "Who is considered the first computer programmer?", "answers": ["Ada Lovelace"], "gold_passage_ids": ["lovelace::0"], "is_answerable": true}
+{"qid": "q4", "question": "Who founded information theory?", "answers": ["Claude Shannon"], "gold_passage_ids": ["shannon::0"], "is_answerable": true}
+{"qid": "q5", "question": "Who proposed the theory of evolution by natural selection?", "answers": ["Charles Darwin"], "gold_passage_ids": ["darwin::0"], "is_answerable": true}
+{"qid": "q6", "question": "Who invented the World Wide Web?", "answers": ["Tim Berners-Lee"], "gold_passage_ids": ["bernerslee::0"], "is_answerable": true}
+{"qid": "q7", "question": "What is the boiling point of liquid helium at standard pressure?", "answers": [], "gold_passage_ids": [], "is_answerable": false}
+{"qid": "q8", "question": "Which country hosted the 2022 association football tournament?", "answers": [], "gold_passage_ids": [], "is_answerable": false}
+{"qid": "q9", "question": "What is the capital city of Australia?", "answers": [], "gold_passage_ids": [], "is_answerable": false}
+{"qid": "q10", "question": "How many moons orbit the planet Jupiter?", "answers": [], "gold_passage_ids": [], "is_answerable": false}
