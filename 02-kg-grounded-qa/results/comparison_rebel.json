@@ -5,19 +5,23 @@
     "systems": [
       "text",
       "graph_gold",
-      "graph_extracted"
+      "graph_extracted",
+      "hybrid"
     ],
     "generator_model": "google/flan-t5-large",
-    "hops": 3
+    "hops": 3,
+    "extractor": "rebel"
   },
   "systems": [
     "text",
     "graph_gold",
-    "graph_extracted"
+    "graph_extracted",
+    "hybrid"
   ],
   "per_item": [
     {
       "qid": "8813f87c0bdd11eba7f7acde48001122",
+      "question": "Who is the mother of the director of film Polish-Russian War (Film)?",
       "qtype": "compositional",
       "n_hops": 2,
       "gold": "Małgorzata Braunek",
@@ -46,21 +50,34 @@
         "contains_gold": 0.0,
         "exact_match": 0.0,
         "f1": 0.0,
-        "abstained": false,
-        "answer": "Minamoto no Chikako",
+        "abstained": true,
+        "answer": "I don't know.",
         "path": {
           "answer_in_graph": false,
           "path_found": false,
           "path_len": null,
           "path_faithful": false
         },
-        "n_triples_total": 50,
-        "n_triples_used": 18
+        "n_triples_total": 58,
+        "n_triples_used": 8
       },
-      "question": "Who is the mother of the director of film Polish-Russian War (Film)?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.5,
+        "abstained": false,
+        "answer": "Magorzata Braunek",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "61a46987092f11ebbdaeac1f6bf848b6",
+      "question": "Which film came out first, Blind Shaft or The Mask Of Fu Manchu?",
       "qtype": "comparison",
       "n_hops": 2,
       "gold": "The Mask Of Fu Manchu",
@@ -97,13 +114,26 @@
           "path_len": 0,
           "path_faithful": true
         },
-        "n_triples_total": 80,
-        "n_triples_used": 46
+        "n_triples_total": 78,
+        "n_triples_used": 12
       },
-      "question": "Which film came out first, Blind Shaft or The Mask Of Fu Manchu?"
+      "hybrid": {
+        "contains_gold": 1.0,
+        "exact_match": 1.0,
+        "f1": 1.0,
+        "abstained": false,
+        "answer": "The Mask of Fu Manchu",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 0,
+          "path_faithful": true
+        }
+      }
     },
     {
       "qid": "e2a3bf2a0bdd11eba7f7acde48001122",
+      "question": "When did John V, Prince Of Anhalt-Zerbst's father die?",
       "qtype": "compositional",
       "n_hops": 2,
       "gold": "12 June 1516",
@@ -123,7 +153,7 @@
         "path": {
           "answer_in_graph": true,
           "path_found": true,
-          "path_len": 2,
+          "path_len": 1,
           "path_faithful": true
         },
         "n_triples_used": 2
@@ -132,21 +162,34 @@
         "contains_gold": 0.0,
         "exact_match": 0.0,
         "f1": 0.0,
-        "abstained": true,
-        "answer": "I don't know.",
+        "abstained": false,
+        "answer": "11 April 1382",
         "path": {
           "answer_in_graph": false,
           "path_found": false,
           "path_len": null,
           "path_faithful": false
         },
-        "n_triples_total": 27,
-        "n_triples_used": 22
+        "n_triples_total": 60,
+        "n_triples_used": 12
       },
-      "question": "When did John V, Prince Of Anhalt-Zerbst's father die?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": false,
+        "answer": "4 February 1551",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "0cd3bdea0bde11eba7f7acde48001122",
+      "question": "What is the award that the director of film Wearing Velvet Slippers Under A Golden Umbrella won?",
       "qtype": "compositional",
       "n_hops": 2,
       "gold": "Myanmar Motion Picture Academy Awards",
@@ -183,13 +226,26 @@
           "path_len": 2,
           "path_faithful": true
         },
-        "n_triples_total": 50,
-        "n_triples_used": 20
+        "n_triples_total": 42,
+        "n_triples_used": 12
       },
-      "question": "What is the award that the director of film Wearing Velvet Slippers Under A Golden Umbrella won?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": true,
+        "answer": "I don't know.",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "f9dcb4a60bda11eba7f7acde48001122",
+      "question": "Where was the director of film Ronnie Rocket born?",
       "qtype": "compositional",
       "n_hops": 2,
       "gold": "Missoula, Montana",
@@ -226,13 +282,26 @@
           "path_len": null,
           "path_faithful": false
         },
-        "n_triples_total": 82,
-        "n_triples_used": 47
+        "n_triples_total": 56,
+        "n_triples_used": 4
       },
-      "question": "Where was the director of film Ronnie Rocket born?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": false,
+        "answer": "[2]",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "8981e1ce0bb011ebab90acde48001122",
+      "question": "Who is Charles Bretagne Marie De La Trémoille's paternal grandfather?",
       "qtype": "inference",
       "n_hops": 2,
       "gold": "Charles Armand René de La Trémoille",
@@ -252,7 +321,7 @@
         "path": {
           "answer_in_graph": true,
           "path_found": true,
-          "path_len": 1,
+          "path_len": 0,
           "path_faithful": true
         },
         "n_triples_used": 2
@@ -260,22 +329,35 @@
       "graph_extracted": {
         "contains_gold": 0.0,
         "exact_match": 0.0,
-        "f1": 0.0,
-        "abstained": true,
-        "answer": "I don't know.",
+        "f1": 0.6667,
+        "abstained": false,
+        "answer": "Charles Louis Bretagne de La Trémoille",
         "path": {
           "answer_in_graph": true,
           "path_found": true,
-          "path_len": 2,
+          "path_len": 1,
           "path_faithful": true
         },
         "n_triples_total": 76,
-        "n_triples_used": 67
+        "n_triples_used": 12
       },
-      "question": "Who is Charles Bretagne Marie De La Trémoille's paternal grandfather?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.6667,
+        "abstained": false,
+        "answer": "Charles Louis Bretagne de La Trémoille",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 0,
+          "path_faithful": true
+        }
+      }
     },
     {
       "qid": "019bed300bde11eba7f7acde48001122",
+      "question": "Where was the father of Ștefan I. Nenițescu born?",
       "qtype": "compositional",
       "n_hops": 2,
       "gold": "Galați",
@@ -295,30 +377,43 @@
         "path": {
           "answer_in_graph": true,
           "path_found": true,
-          "path_len": 2,
+          "path_len": 1,
           "path_faithful": true
         },
         "n_triples_used": 2
       },
       "graph_extracted": {
+        "contains_gold": 1.0,
+        "exact_match": 1.0,
+        "f1": 1.0,
+        "abstained": false,
+        "answer": "Galați",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 1,
+          "path_faithful": true
+        },
+        "n_triples_total": 85,
+        "n_triples_used": 12
+      },
+      "hybrid": {
         "contains_gold": 0.0,
         "exact_match": 0.0,
         "f1": 0.0,
         "abstained": false,
-        "answer": "I. Nenițescu",
+        "answer": "[3]",
         "path": {
-          "answer_in_graph": false,
-          "path_found": false,
-          "path_len": null,
-          "path_faithful": false
-        },
-        "n_triples_total": 86,
-        "n_triples_used": 60
-      },
-      "question": "Where was the father of Ștefan I. Nenițescu born?"
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 1,
+          "path_faithful": true
+        }
+      }
     },
     {
       "qid": "a7b9672009c311ebbdb0ac1f6bf848b6",
+      "question": "Are North Marion High School (Oregon) and Seoul High School both located in the same country?",
       "qtype": "comparison",
       "n_hops": 2,
       "gold": "no",
@@ -355,13 +450,26 @@
           "path_len": 0,
           "path_faithful": true
         },
-        "n_triples_total": 60,
-        "n_triples_used": 38
+        "n_triples_total": 56,
+        "n_triples_used": 12
       },
-      "question": "Are North Marion High School (Oregon) and Seoul High School both located in the same country?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": false,
+        "answer": "yes",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 0,
+          "path_faithful": true
+        }
+      }
     },
     {
       "qid": "298f23b8088a11ebbd6eac1f6bf848b6",
+      "question": "Which film has the director who was born later, El Extraño Viaje or Love In Pawn?",
       "qtype": "bridge_comparison",
       "n_hops": 4,
       "gold": "El Extraño Viaje",
@@ -391,7 +499,7 @@
         "exact_match": 0.0,
         "f1": 0.0,
         "abstained": false,
-        "answer": "Love In Pawn",
+        "answer": "Love in Pawn",
         "path": {
           "answer_in_graph": true,
           "path_found": true,
@@ -399,12 +507,25 @@
           "path_faithful": true
         },
         "n_triples_total": 65,
-        "n_triples_used": 36
+        "n_triples_used": 12
       },
-      "question": "Which film has the director who was born later, El Extraño Viaje or Love In Pawn?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": false,
+        "answer": "Love in Pawn",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 0,
+          "path_faithful": true
+        }
+      }
     },
     {
       "qid": "2ec440560bb011ebab90acde48001122",
+      "question": "Who is the maternal grandfather of Antiochus X Eusebes?",
       "qtype": "inference",
       "n_hops": 2,
       "gold": "Ptolemy IX Lathyros",
@@ -436,18 +557,31 @@
         "abstained": false,
         "answer": "Cleopatra IV",
         "path": {
-          "answer_in_graph": false,
-          "path_found": false,
-          "path_len": null,
-          "path_faithful": false
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 2,
+          "path_faithful": true
         },
-        "n_triples_total": 54,
-        "n_triples_used": 38
+        "n_triples_total": 53,
+        "n_triples_used": 9
       },
-      "question": "Who is the maternal grandfather of Antiochus X Eusebes?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": true,
+        "answer": "I don't know.",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 2,
+          "path_faithful": true
+        }
+      }
     },
     {
       "qid": "05f8a691087b11ebbd67ac1f6bf848b6",
+      "question": "Which film has the director died first, Crimen A Las Tres or The Working Class Goes To Heaven?",
       "qtype": "bridge_comparison",
       "n_hops": 4,
       "gold": "The Working Class Goes To Heaven",
@@ -477,20 +611,33 @@
         "exact_match": 0.0,
         "f1": 0.0,
         "abstained": false,
-        "answer": "Crimen A Las Tres",
+        "answer": "Crimen a las tres",
         "path": {
           "answer_in_graph": true,
           "path_found": true,
           "path_len": 0,
           "path_faithful": true
         },
-        "n_triples_total": 59,
-        "n_triples_used": 34
+        "n_triples_total": 64,
+        "n_triples_used": 12
       },
-      "question": "Which film has the director died first, Crimen A Las Tres or The Working Class Goes To Heaven?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": false,
+        "answer": "Crimen a las tres",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "645c9a5a08c311ebbd8dac1f6bf848b6",
+      "question": "Which film has the director born first, Once A Gentleman or The Girl In White?",
       "qtype": "bridge_comparison",
       "n_hops": 4,
       "gold": "Once A Gentleman",
@@ -520,20 +667,33 @@
         "exact_match": 1.0,
         "f1": 1.0,
         "abstained": false,
-        "answer": "Once A Gentleman",
+        "answer": "Once a Gentleman",
         "path": {
           "answer_in_graph": true,
           "path_found": true,
           "path_len": 0,
           "path_faithful": true
         },
-        "n_triples_total": 24,
-        "n_triples_used": 11
+        "n_triples_total": 42,
+        "n_triples_used": 12
       },
-      "question": "Which film has the director born first, Once A Gentleman or The Girl In White?"
+      "hybrid": {
+        "contains_gold": 1.0,
+        "exact_match": 1.0,
+        "f1": 1.0,
+        "abstained": false,
+        "answer": "Once a Gentleman",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 0,
+          "path_faithful": true
+        }
+      }
     },
     {
       "qid": "5bec3cd408a711ebbd7fac1f6bf848b6",
+      "question": "Which film has the director who died earlier, Il Seduttore or The Trial Of Joan Of Arc?",
       "qtype": "bridge_comparison",
       "n_hops": 4,
       "gold": "The Trial Of Joan Of Arc",
@@ -570,13 +730,26 @@
           "path_len": 0,
           "path_faithful": true
         },
-        "n_triples_total": 67,
-        "n_triples_used": 23
+        "n_triples_total": 57,
+        "n_triples_used": 12
       },
-      "question": "Which film has the director who died earlier, Il Seduttore or The Trial Of Joan Of Arc?"
+      "hybrid": {
+        "contains_gold": 1.0,
+        "exact_match": 1.0,
+        "f1": 1.0,
+        "abstained": false,
+        "answer": "The Trial of Joan of Arc",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 0,
+          "path_faithful": true
+        }
+      }
     },
     {
       "qid": "464cfa460bd911eba7f7acde48001122",
+      "question": "Where was the director of film Thomas Jefferson (Film) born?",
       "qtype": "compositional",
       "n_hops": 2,
       "gold": "Brooklyn",
@@ -613,13 +786,26 @@
           "path_len": null,
           "path_faithful": false
         },
-        "n_triples_total": 29,
-        "n_triples_used": 7
+        "n_triples_total": 38,
+        "n_triples_used": 12
       },
-      "question": "Where was the director of film Thomas Jefferson (Film) born?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": true,
+        "answer": "I don't know.",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "c05e16a40bdd11eba7f7acde48001122",
+      "question": "Why did Grand Duke Kirill Vladimirovich Of Russia's wife die?",
       "qtype": "compositional",
       "n_hops": 2,
       "gold": "stroke",
@@ -656,13 +842,26 @@
           "path_len": null,
           "path_faithful": false
         },
-        "n_triples_total": 140,
-        "n_triples_used": 105
+        "n_triples_total": 136,
+        "n_triples_used": 12
       },
-      "question": "Why did Grand Duke Kirill Vladimirovich Of Russia's wife die?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": false,
+        "answer": "Kirill Vladimirovich of Russia",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "2935f1640bda11eba7f7acde48001122",
+      "question": "Where was the place of death of the director of film Beat Girl?",
       "qtype": "compositional",
       "n_hops": 2,
       "gold": "Nice",
@@ -694,18 +893,31 @@
         "abstained": true,
         "answer": "I don't know.",
         "path": {
-          "answer_in_graph": true,
-          "path_found": true,
-          "path_len": 3,
-          "path_faithful": true
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
         },
-        "n_triples_total": 43,
-        "n_triples_used": 24
+        "n_triples_total": 51,
+        "n_triples_used": 12
       },
-      "question": "Where was the place of death of the director of film Beat Girl?"
+      "hybrid": {
+        "contains_gold": 1.0,
+        "exact_match": 1.0,
+        "f1": 1.0,
+        "abstained": false,
+        "answer": "Nice",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "ada1b358085211ebbd58ac1f6bf848b6",
+      "question": "Who died first, Fleetwood Sheppard or George William Whitaker?",
       "qtype": "comparison",
       "n_hops": 2,
       "gold": "Fleetwood Sheppard",
@@ -731,24 +943,37 @@
         "n_triples_used": 2
       },
       "graph_extracted": {
-        "contains_gold": 0.0,
-        "exact_match": 0.0,
-        "f1": 0.0,
-        "abstained": true,
-        "answer": "I don't know.",
+        "contains_gold": 1.0,
+        "exact_match": 1.0,
+        "f1": 1.0,
+        "abstained": false,
+        "answer": "Fleetwood Sheppard",
         "path": {
           "answer_in_graph": true,
           "path_found": true,
           "path_len": 0,
           "path_faithful": true
         },
-        "n_triples_total": 97,
-        "n_triples_used": 80
+        "n_triples_total": 56,
+        "n_triples_used": 12
       },
-      "question": "Who died first, Fleetwood Sheppard or George William Whitaker?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": false,
+        "answer": "[4]",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 0,
+          "path_faithful": true
+        }
+      }
     },
     {
       "qid": "3f857208086c11ebbd61ac1f6bf848b6",
+      "question": "Which film has the director born first, The Raven'S Dance or Keïta! L'Héritage Du Griot?",
       "qtype": "bridge_comparison",
       "n_hops": 4,
       "gold": "The Raven'S Dance",
@@ -778,20 +1003,33 @@
         "exact_match": 1.0,
         "f1": 1.0,
         "abstained": false,
-        "answer": "The Raven'S Dance",
+        "answer": "The Raven's Dance",
         "path": {
           "answer_in_graph": true,
           "path_found": true,
           "path_len": 0,
           "path_faithful": true
         },
-        "n_triples_total": 40,
-        "n_triples_used": 22
+        "n_triples_total": 44,
+        "n_triples_used": 12
       },
-      "question": "Which film has the director born first, The Raven'S Dance or Keïta! L'Héritage Du Griot?"
+      "hybrid": {
+        "contains_gold": 1.0,
+        "exact_match": 1.0,
+        "f1": 1.0,
+        "abstained": false,
+        "answer": "The Raven's Dance",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 0,
+          "path_faithful": true
+        }
+      }
     },
     {
       "qid": "dfe93efe0bdd11eba7f7acde48001122",
+      "question": "When did Jean Martin (Singer)'s husband die?",
       "qtype": "compositional",
       "n_hops": 2,
       "gold": "1983",
@@ -828,13 +1066,26 @@
           "path_len": null,
           "path_faithful": false
         },
-        "n_triples_total": 48,
+        "n_triples_total": 34,
         "n_triples_used": 5
       },
-      "question": "When did Jean Martin (Singer)'s husband die?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": false,
+        "answer": "2004",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "1d890623088711ebbd6dac1f6bf848b6",
+      "question": "Which film has the director who died earlier, Tangled Destinies or The Daltons' Women?",
       "qtype": "bridge_comparison",
       "n_hops": 4,
       "gold": "Tangled Destinies",
@@ -860,11 +1111,11 @@
         "n_triples_used": 3
       },
       "graph_extracted": {
-        "contains_gold": 1.0,
-        "exact_match": 1.0,
-        "f1": 1.0,
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
         "abstained": false,
-        "answer": "Tangled Destinies",
+        "answer": "The Daltons' Women",
         "path": {
           "answer_in_graph": true,
           "path_found": true,
@@ -872,12 +1123,25 @@
           "path_faithful": true
         },
         "n_triples_total": 50,
-        "n_triples_used": 26
+        "n_triples_used": 12
       },
-      "question": "Which film has the director who died earlier, Tangled Destinies or The Daltons' Women?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": false,
+        "answer": "The Daltons' Women",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 0,
+          "path_faithful": true
+        }
+      }
     },
     {
       "qid": "d8c36503097411ebbdb0ac1f6bf848b6",
+      "question": "Which film was released earlier, Moment Of Danger or The Ballad Of Josie?",
       "qtype": "comparison",
       "n_hops": 2,
       "gold": "Moment Of Danger",
@@ -914,13 +1178,26 @@
           "path_len": 0,
           "path_faithful": true
         },
-        "n_triples_total": 42,
-        "n_triples_used": 33
+        "n_triples_total": 52,
+        "n_triples_used": 10
       },
-      "question": "Which film was released earlier, Moment Of Danger or The Ballad Of Josie?"
+      "hybrid": {
+        "contains_gold": 1.0,
+        "exact_match": 1.0,
+        "f1": 1.0,
+        "abstained": false,
+        "answer": "Moment of Danger",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 0,
+          "path_faithful": true
+        }
+      }
     },
     {
       "qid": "2207e9060bda11eba7f7acde48001122",
+      "question": "What nationality is the director of film World And Time Enough?",
       "qtype": "compositional",
       "n_hops": 2,
       "gold": "United States",
@@ -957,13 +1234,26 @@
           "path_len": null,
           "path_faithful": false
         },
-        "n_triples_total": 56,
-        "n_triples_used": 25
+        "n_triples_total": 49,
+        "n_triples_used": 11
       },
-      "question": "What nationality is the director of film World And Time Enough?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": false,
+        "answer": "American",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "7abc1e3008d511ebbd98ac1f6bf848b6",
+      "question": "Which film has the director died earlier, Poker In Bed or The Machine To Kill Bad People?",
       "qtype": "bridge_comparison",
       "n_hops": 4,
       "gold": "The Machine To Kill Bad People",
@@ -1000,13 +1290,26 @@
           "path_len": 0,
           "path_faithful": true
         },
-        "n_triples_total": 73,
-        "n_triples_used": 40
+        "n_triples_total": 65,
+        "n_triples_used": 11
       },
-      "question": "Which film has the director died earlier, Poker In Bed or The Machine To Kill Bad People?"
+      "hybrid": {
+        "contains_gold": 1.0,
+        "exact_match": 1.0,
+        "f1": 1.0,
+        "abstained": false,
+        "answer": "The Machine to Kill Bad People",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 0,
+          "path_faithful": true
+        }
+      }
     },
     {
       "qid": "ae331827088b11ebbd6fac1f6bf848b6",
+      "question": "Which film whose director is younger, Heads I Win, Tails You Lose or The Incredible Sarah?",
       "qtype": "bridge_comparison",
       "n_hops": 4,
       "gold": "Heads I Win, Tails You Lose",
@@ -1032,24 +1335,37 @@
         "n_triples_used": 4
       },
       "graph_extracted": {
-        "contains_gold": 0.0,
-        "exact_match": 0.0,
-        "f1": 0.6667,
+        "contains_gold": 1.0,
+        "exact_match": 1.0,
+        "f1": 1.0,
         "abstained": false,
-        "answer": "Tails You Lose",
+        "answer": "Heads I Win, Tails You Lose",
         "path": {
           "answer_in_graph": true,
           "path_found": true,
           "path_len": 0,
           "path_faithful": true
         },
-        "n_triples_total": 60,
-        "n_triples_used": 21
+        "n_triples_total": 61,
+        "n_triples_used": 12
       },
-      "question": "Which film whose director is younger, Heads I Win, Tails You Lose or The Incredible Sarah?"
+      "hybrid": {
+        "contains_gold": 1.0,
+        "exact_match": 1.0,
+        "f1": 1.0,
+        "abstained": false,
+        "answer": "Heads I Win, Tails You Lose",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 0,
+          "path_faithful": true
+        }
+      }
     },
     {
       "qid": "2002bf0c0bb011ebab90acde48001122",
+      "question": "Who is Catherine Of Pomerania, Countess Palatine Of Neumarkt's father-in-law?",
       "qtype": "inference",
       "n_hops": 2,
       "gold": "Rupert",
@@ -1075,24 +1391,37 @@
         "n_triples_used": 2
       },
       "graph_extracted": {
-        "contains_gold": 0.0,
+        "contains_gold": 1.0,
         "exact_match": 0.0,
-        "f1": 0.0,
+        "f1": 0.4,
         "abstained": false,
-        "answer": "John, Count Palatine of Neumarkt",
+        "answer": "Rupert III of the Palatinate",
         "path": {
-          "answer_in_graph": false,
-          "path_found": false,
-          "path_len": null,
-          "path_faithful": false
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 1,
+          "path_faithful": true
         },
-        "n_triples_total": 29,
-        "n_triples_used": 20
+        "n_triples_total": 40,
+        "n_triples_used": 12
       },
-      "question": "Who is Catherine Of Pomerania, Countess Palatine Of Neumarkt's father-in-law?"
+      "hybrid": {
+        "contains_gold": 1.0,
+        "exact_match": 0.0,
+        "f1": 0.4,
+        "abstained": false,
+        "answer": "Rupert III of the Palatinate",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 1,
+          "path_faithful": true
+        }
+      }
     },
     {
       "qid": "c531e7560baf11ebab90acde48001122",
+      "question": "Who is Marie Zéphyrine Of France's paternal grandmother?",
       "qtype": "inference",
       "n_hops": 2,
       "gold": "Marie Leszczyńska",
@@ -1112,7 +1441,7 @@
         "path": {
           "answer_in_graph": true,
           "path_found": true,
-          "path_len": 2,
+          "path_len": 0,
           "path_faithful": true
         },
         "n_triples_used": 2
@@ -1122,20 +1451,33 @@
         "exact_match": 0.0,
         "f1": 0.0,
         "abstained": false,
-        "answer": "Hubba bint",
+        "answer": "Maria Josepha of Saxony",
         "path": {
           "answer_in_graph": false,
           "path_found": false,
           "path_len": null,
           "path_faithful": false
         },
-        "n_triples_total": 38,
-        "n_triples_used": 25
+        "n_triples_total": 69,
+        "n_triples_used": 12
       },
-      "question": "Who is Marie Zéphyrine Of France's paternal grandmother?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": false,
+        "answer": "Louis, Dauphin of France",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "4d982dc308c111ebbd8bac1f6bf848b6",
+      "question": "Which film has the director died earlier, Condemned Women or Faces In The Dark?",
       "qtype": "bridge_comparison",
       "n_hops": 4,
       "gold": "Condemned Women",
@@ -1158,7 +1500,7 @@
           "path_len": 0,
           "path_faithful": true
         },
-        "n_triples_used": 3
+        "n_triples_used": 4
       },
       "graph_extracted": {
         "contains_gold": 1.0,
@@ -1172,13 +1514,26 @@
           "path_len": 0,
           "path_faithful": true
         },
-        "n_triples_total": 50,
-        "n_triples_used": 30
+        "n_triples_total": 57,
+        "n_triples_used": 12
       },
-      "question": "Which film has the director died earlier, Condemned Women or Faces In The Dark?"
+      "hybrid": {
+        "contains_gold": 1.0,
+        "exact_match": 1.0,
+        "f1": 1.0,
+        "abstained": false,
+        "answer": "Condemned Women",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 0,
+          "path_faithful": true
+        }
+      }
     },
     {
       "qid": "a9cc5f240bdb11eba7f7acde48001122",
+      "question": "Who is the spouse of the director of film Eden And After?",
       "qtype": "compositional",
       "n_hops": 2,
       "gold": "Catherine Robbe-Grillet",
@@ -1215,13 +1570,26 @@
           "path_len": null,
           "path_faithful": false
         },
-        "n_triples_total": 32,
-        "n_triples_used": 27
+        "n_triples_total": 43,
+        "n_triples_used": 9
       },
-      "question": "Who is the spouse of the director of film Eden And After?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": true,
+        "answer": "I don't know.",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "6ebe05740bde11eba7f7acde48001122",
+      "question": "Where was the place of death of Anastasia Of Serbia's husband?",
       "qtype": "compositional",
       "n_hops": 2,
       "gold": "Hilandar",
@@ -1250,21 +1618,34 @@
         "contains_gold": 0.0,
         "exact_match": 0.0,
         "f1": 0.0,
-        "abstained": false,
-        "answer": "Serbian Orthodox Church",
+        "abstained": true,
+        "answer": "I don't know.",
         "path": {
           "answer_in_graph": false,
           "path_found": false,
           "path_len": null,
           "path_faithful": false
         },
-        "n_triples_total": 77,
-        "n_triples_used": 17
+        "n_triples_total": 72,
+        "n_triples_used": 12
       },
-      "question": "Where was the place of death of Anastasia Of Serbia's husband?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": true,
+        "answer": "I don't know.",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "a0065fe9085f11ebbd5dac1f6bf848b6",
+      "question": "Are Fire In Hell and The Tiger: An Old Hunter'S Tale from the same country?",
       "qtype": "comparison",
       "n_hops": 2,
       "gold": "yes",
@@ -1301,13 +1682,26 @@
           "path_len": null,
           "path_faithful": false
         },
-        "n_triples_total": 18,
-        "n_triples_used": 4
+        "n_triples_total": 43,
+        "n_triples_used": 12
       },
-      "question": "Are Fire In Hell and The Tiger: An Old Hunter'S Tale from the same country?"
+      "hybrid": {
+        "contains_gold": 1.0,
+        "exact_match": 1.0,
+        "f1": 1.0,
+        "abstained": false,
+        "answer": "yes",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "7c490349090311ebbdadac1f6bf848b6",
+      "question": "Which film was released more recently, Lo Zappatore or Placer Sangriento?",
       "qtype": "comparison",
       "n_hops": 2,
       "gold": "Placer Sangriento",
@@ -1333,24 +1727,37 @@
         "n_triples_used": 2
       },
       "graph_extracted": {
-        "contains_gold": 1.0,
-        "exact_match": 1.0,
-        "f1": 1.0,
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
         "abstained": false,
-        "answer": "Placer sangriento",
+        "answer": "Lo Zappatore",
         "path": {
           "answer_in_graph": true,
           "path_found": true,
           "path_len": 0,
           "path_faithful": true
         },
-        "n_triples_total": 36,
-        "n_triples_used": 21
+        "n_triples_total": 39,
+        "n_triples_used": 10
       },
-      "question": "Which film was released more recently, Lo Zappatore or Placer Sangriento?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": false,
+        "answer": "Lo Zappatore",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 0,
+          "path_faithful": true
+        }
+      }
     },
     {
       "qid": "8d2382e0085811ebbd5aac1f6bf848b6",
+      "question": "Was Şemsettin Baş or Gwenc'Hlan Le Scouëzec born first?",
       "qtype": "comparison",
       "n_hops": 2,
       "gold": "Gwenc'Hlan Le Scouëzec",
@@ -1378,9 +1785,9 @@
       "graph_extracted": {
         "contains_gold": 0.0,
         "exact_match": 0.0,
-        "f1": 0.3333,
+        "f1": 0.6667,
         "abstained": false,
-        "answer": "Maurice Le Scouzec",
+        "answer": "Gwenc'Hlan Le Scouzec",
         "path": {
           "answer_in_graph": true,
           "path_found": true,
@@ -1388,12 +1795,25 @@
           "path_faithful": true
         },
         "n_triples_total": 57,
-        "n_triples_used": 19
+        "n_triples_used": 12
       },
-      "question": "Was Şemsettin Baş or Gwenc'Hlan Le Scouëzec born first?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.6667,
+        "abstained": false,
+        "answer": "Gwenc'hlan Le Scouzec",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 0,
+          "path_faithful": true
+        }
+      }
     },
     {
       "qid": "1a114c5e088f11ebbd71ac1f6bf848b6",
+      "question": "Which film has the director born later, Bhoomiyude Avakashikal or The Majesty Of The Law?",
       "qtype": "bridge_comparison",
       "n_hops": 4,
       "gold": "Bhoomiyude Avakashikal",
@@ -1430,13 +1850,26 @@
           "path_len": 0,
           "path_faithful": true
         },
-        "n_triples_total": 70,
-        "n_triples_used": 40
+        "n_triples_total": 59,
+        "n_triples_used": 7
       },
-      "question": "Which film has the director born later, Bhoomiyude Avakashikal or The Majesty Of The Law?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": false,
+        "answer": "Golden Leopard at the Locarno International Film Festival",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 0,
+          "path_faithful": true
+        }
+      }
     },
     {
       "qid": "7a1d9d7c0bb011ebab90acde48001122",
+      "question": "Who is Cornelia (Wife Of Caesar)'s child-in-law?",
       "qtype": "inference",
       "n_hops": 2,
       "gold": "Pompey",
@@ -1466,20 +1899,33 @@
         "exact_match": 0.0,
         "f1": 0.0,
         "abstained": false,
-        "answer": "[3]",
+        "answer": "Julia",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 2,
+          "path_faithful": true
+        },
+        "n_triples_total": 42,
+        "n_triples_used": 10
+      },
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": false,
+        "answer": "Julia",
         "path": {
           "answer_in_graph": false,
           "path_found": false,
           "path_len": null,
           "path_faithful": false
-        },
-        "n_triples_total": 25,
-        "n_triples_used": 3
-      },
-      "question": "Who is Cornelia (Wife Of Caesar)'s child-in-law?"
+        }
+      }
     },
     {
       "qid": "0bedb7e80bdc11eba7f7acde48001122",
+      "question": "Why did John Middleton Murry's wife die?",
       "qtype": "compositional",
       "n_hops": 2,
       "gold": "tuberculosis",
@@ -1516,13 +1962,26 @@
           "path_len": null,
           "path_faithful": false
         },
-        "n_triples_total": 50,
-        "n_triples_used": 19
+        "n_triples_total": 57,
+        "n_triples_used": 11
       },
-      "question": "Why did John Middleton Murry's wife die?"
+      "hybrid": {
+        "contains_gold": 1.0,
+        "exact_match": 1.0,
+        "f1": 1.0,
+        "abstained": false,
+        "answer": "tuberculosis",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "1869092c0bb011ebab90acde48001122",
+      "question": "Who is the paternal grandfather of Taj Al-Dawla?",
       "qtype": "inference",
       "n_hops": 2,
       "gold": "Rukn al-Dawla",
@@ -1542,7 +2001,7 @@
         "path": {
           "answer_in_graph": true,
           "path_found": true,
-          "path_len": 2,
+          "path_len": 0,
           "path_faithful": true
         },
         "n_triples_used": 2
@@ -1551,21 +2010,34 @@
         "contains_gold": 0.0,
         "exact_match": 0.0,
         "f1": 0.0,
-        "abstained": true,
-        "answer": "I don't know.",
+        "abstained": false,
+        "answer": "Ashraf ibn Taj al- Dawla",
         "path": {
           "answer_in_graph": true,
           "path_found": true,
           "path_len": 0,
           "path_faithful": true
         },
-        "n_triples_total": 134,
-        "n_triples_used": 82
+        "n_triples_total": 102,
+        "n_triples_used": 12
       },
-      "question": "Who is the paternal grandfather of Taj Al-Dawla?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": false,
+        "answer": "Ashraf ibn Taj al- Dawla",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 0,
+          "path_faithful": true
+        }
+      }
     },
     {
       "qid": "9980b1ed089d11ebbd78ac1f6bf848b6",
+      "question": "Do both films Payment On Demand and My Cousin From Warsaw have the directors from the same country?",
       "qtype": "bridge_comparison",
       "n_hops": 4,
       "gold": "yes",
@@ -1602,13 +2074,26 @@
           "path_len": null,
           "path_faithful": false
         },
-        "n_triples_total": 51,
-        "n_triples_used": 29
+        "n_triples_total": 62,
+        "n_triples_used": 12
       },
-      "question": "Do both films Payment On Demand and My Cousin From Warsaw have the directors from the same country?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": false,
+        "answer": "no",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "c19b72520bdb11eba7f7acde48001122",
+      "question": "What is the place of birth of the director of film And The Spring Comes?",
       "qtype": "compositional",
       "n_hops": 2,
       "gold": "Xi'an",
@@ -1645,13 +2130,26 @@
           "path_len": null,
           "path_faithful": false
         },
-        "n_triples_total": 20,
+        "n_triples_total": 25,
         "n_triples_used": 8
       },
-      "question": "What is the place of birth of the director of film And The Spring Comes?"
+      "hybrid": {
+        "contains_gold": 1.0,
+        "exact_match": 1.0,
+        "f1": 1.0,
+        "abstained": false,
+        "answer": "Xi'an",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "3a84baaf088311ebbd6dac1f6bf848b6",
+      "question": "Who died first, Madame Pasca or James A. Donohoe?",
       "qtype": "comparison",
       "n_hops": 2,
       "gold": "Madame Pasca",
@@ -1677,24 +2175,37 @@
         "n_triples_used": 2
       },
       "graph_extracted": {
+        "contains_gold": 1.0,
+        "exact_match": 1.0,
+        "f1": 1.0,
+        "abstained": false,
+        "answer": "Madame Pasca",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 0,
+          "path_faithful": true
+        },
+        "n_triples_total": 24,
+        "n_triples_used": 8
+      },
+      "hybrid": {
         "contains_gold": 0.0,
         "exact_match": 0.0,
         "f1": 0.0,
         "abstained": false,
         "answer": "James A. Donohoe",
         "path": {
-          "answer_in_graph": false,
-          "path_found": false,
-          "path_len": null,
-          "path_faithful": false
-        },
-        "n_triples_total": 24,
-        "n_triples_used": 1
-      },
-      "question": "Who died first, Madame Pasca or James A. Donohoe?"
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 0,
+          "path_faithful": true
+        }
+      }
     },
     {
       "qid": "633132f008b711ebbd88ac1f6bf848b6",
+      "question": "Who was born later, D'Arcy Coulson or Thomas William Adams?",
       "qtype": "comparison",
       "n_hops": 2,
       "gold": "D'Arcy Coulson",
@@ -1731,13 +2242,26 @@
           "path_len": 0,
           "path_faithful": true
         },
-        "n_triples_total": 63,
-        "n_triples_used": 48
+        "n_triples_total": 65,
+        "n_triples_used": 12
       },
-      "question": "Who was born later, D'Arcy Coulson or Thomas William Adams?"
+      "hybrid": {
+        "contains_gold": 1.0,
+        "exact_match": 1.0,
+        "f1": 1.0,
+        "abstained": false,
+        "answer": "D'Arcy Coulson",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 0,
+          "path_faithful": true
+        }
+      }
     },
     {
       "qid": "9aee006a09c211ebbdb0ac1f6bf848b6",
+      "question": "Are Simonds Catholic College and Saginaw High School (Texas) both located in the same country?",
       "qtype": "comparison",
       "n_hops": 2,
       "gold": "no",
@@ -1774,13 +2298,26 @@
           "path_len": null,
           "path_faithful": false
         },
-        "n_triples_total": 55,
-        "n_triples_used": 21
+        "n_triples_total": 53,
+        "n_triples_used": 12
       },
-      "question": "Are Simonds Catholic College and Saginaw High School (Texas) both located in the same country?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": false,
+        "answer": "yes",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "b3110a5e0bda11eba7f7acde48001122",
+      "question": "Which country Prince Nikolaus Wilhelm Of Nassau's mother is from?",
       "qtype": "compositional",
       "n_hops": 2,
       "gold": "German",
@@ -1809,21 +2346,34 @@
         "contains_gold": 0.0,
         "exact_match": 0.0,
         "f1": 0.0,
-        "abstained": true,
-        "answer": "I don't know.",
+        "abstained": false,
+        "answer": "Württemberg",
         "path": {
           "answer_in_graph": false,
           "path_found": false,
           "path_len": null,
           "path_faithful": false
         },
-        "n_triples_total": 31,
-        "n_triples_used": 7
+        "n_triples_total": 69,
+        "n_triples_used": 12
       },
-      "question": "Which country Prince Nikolaus Wilhelm Of Nassau's mother is from?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": false,
+        "answer": "Württemberg",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "5b6b8c02089711ebbd77ac1f6bf848b6",
+      "question": "Which film whose director was born first, 45 Fathers or The Intended?",
       "qtype": "bridge_comparison",
       "n_hops": 4,
       "gold": "45 Fathers",
@@ -1861,12 +2411,25 @@
           "path_faithful": true
         },
         "n_triples_total": 35,
-        "n_triples_used": 17
+        "n_triples_used": 12
       },
-      "question": "Which film whose director was born first, 45 Fathers or The Intended?"
+      "hybrid": {
+        "contains_gold": 1.0,
+        "exact_match": 1.0,
+        "f1": 1.0,
+        "abstained": false,
+        "answer": "45 Fathers",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 0,
+          "path_faithful": true
+        }
+      }
     },
     {
       "qid": "3705552a0bb011ebab90acde48001122",
+      "question": "Who is the paternal grandfather of Alexandre Berthier, 3Rd Prince Of Wagram?",
       "qtype": "inference",
       "n_hops": 2,
       "gold": "Louis-Alexandre Berthier",
@@ -1886,7 +2449,7 @@
         "path": {
           "answer_in_graph": true,
           "path_found": true,
-          "path_len": 2,
+          "path_len": 0,
           "path_faithful": true
         },
         "n_triples_used": 2
@@ -1895,21 +2458,34 @@
         "contains_gold": 0.0,
         "exact_match": 0.0,
         "f1": 0.0,
-        "abstained": false,
-        "answer": "George Louis",
+        "abstained": true,
+        "answer": "I don't know.",
         "path": {
           "answer_in_graph": true,
           "path_found": true,
           "path_len": 0,
           "path_faithful": true
         },
-        "n_triples_total": 27,
-        "n_triples_used": 6
+        "n_triples_total": 56,
+        "n_triples_used": 12
       },
-      "question": "Who is the paternal grandfather of Alexandre Berthier, 3Rd Prince Of Wagram?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.4,
+        "abstained": false,
+        "answer": "Louis Alexandre Berthier",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 0,
+          "path_faithful": true
+        }
+      }
     },
     {
       "qid": "07e964920bde11eba7f7acde48001122",
+      "question": "Where was the husband of Caterina Visconti born?",
       "qtype": "compositional",
       "n_hops": 2,
       "gold": "Pavia",
@@ -1929,7 +2505,7 @@
         "path": {
           "answer_in_graph": true,
           "path_found": true,
-          "path_len": 2,
+          "path_len": 1,
           "path_faithful": true
         },
         "n_triples_used": 2
@@ -1946,13 +2522,26 @@
           "path_len": null,
           "path_faithful": false
         },
-        "n_triples_total": 29,
-        "n_triples_used": 15
+        "n_triples_total": 43,
+        "n_triples_used": 12
       },
-      "question": "Where was the husband of Caterina Visconti born?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": true,
+        "answer": "I don't know.",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "f7c4fdf2087611ebbd67ac1f6bf848b6",
+      "question": "Which film has the director who was born later, A Quiet Place In The Country or When Were You Born?",
       "qtype": "bridge_comparison",
       "n_hops": 4,
       "gold": "A Quiet Place In The Country",
@@ -1989,13 +2578,26 @@
           "path_len": 0,
           "path_faithful": true
         },
-        "n_triples_total": 37,
-        "n_triples_used": 21
+        "n_triples_total": 46,
+        "n_triples_used": 12
       },
-      "question": "Which film has the director who was born later, A Quiet Place In The Country or When Were You Born?"
+      "hybrid": {
+        "contains_gold": 1.0,
+        "exact_match": 1.0,
+        "f1": 1.0,
+        "abstained": false,
+        "answer": "A Quiet Place in the Country",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 0,
+          "path_faithful": true
+        }
+      }
     },
     {
       "qid": "db19bf4c086e11ebbd62ac1f6bf848b6",
+      "question": "Who was born first, John Beach or Gordon Persons?",
       "qtype": "comparison",
       "n_hops": 2,
       "gold": "John Beach",
@@ -2032,13 +2634,26 @@
           "path_len": 0,
           "path_faithful": true
         },
-        "n_triples_total": 49,
-        "n_triples_used": 25
+        "n_triples_total": 47,
+        "n_triples_used": 12
       },
-      "question": "Who was born first, John Beach or Gordon Persons?"
+      "hybrid": {
+        "contains_gold": 1.0,
+        "exact_match": 1.0,
+        "f1": 1.0,
+        "abstained": false,
+        "answer": "John Beach",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 0,
+          "path_faithful": true
+        }
+      }
     },
     {
       "qid": "9e6d7bdc08a111ebbd79ac1f6bf848b6",
+      "question": "Which film has the director born earlier, The House By The Cemetery or Charlie Chan In Honolulu?",
       "qtype": "bridge_comparison",
       "n_hops": 4,
       "gold": "Charlie Chan In Honolulu",
@@ -2068,20 +2683,33 @@
         "exact_match": 1.0,
         "f1": 1.0,
         "abstained": false,
-        "answer": "Charlie Chan In Honolulu",
+        "answer": "Charlie Chan in Honolulu",
         "path": {
           "answer_in_graph": true,
           "path_found": true,
           "path_len": 0,
           "path_faithful": true
         },
-        "n_triples_total": 65,
-        "n_triples_used": 30
+        "n_triples_total": 58,
+        "n_triples_used": 12
       },
-      "question": "Which film has the director born earlier, The House By The Cemetery or Charlie Chan In Honolulu?"
+      "hybrid": {
+        "contains_gold": 1.0,
+        "exact_match": 1.0,
+        "f1": 1.0,
+        "abstained": false,
+        "answer": "Charlie Chan in Honolulu",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 0,
+          "path_faithful": true
+        }
+      }
     },
     {
       "qid": "c3c94d0a0bdc11eba7f7acde48001122",
+      "question": "Who is the child of the director of film La Leona (Film)?",
       "qtype": "compositional",
       "n_hops": 2,
       "gold": "Víctor Bó",
@@ -2118,13 +2746,26 @@
           "path_len": null,
           "path_faithful": false
         },
-        "n_triples_total": 20,
-        "n_triples_used": 13
+        "n_triples_total": 22,
+        "n_triples_used": 6
       },
-      "question": "Who is the child of the director of film La Leona (Film)?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": true,
+        "answer": "I don't know.",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "96fb4aee0baf11ebab90acde48001122",
+      "question": "Who is Blanche Of Portugal (1259–1321)'s paternal grandmother?",
       "qtype": "inference",
       "n_hops": 2,
       "gold": "Urraca of Castile",
@@ -2144,7 +2785,7 @@
         "path": {
           "answer_in_graph": true,
           "path_found": true,
-          "path_len": 2,
+          "path_len": 1,
           "path_faithful": true
         },
         "n_triples_used": 2
@@ -2152,22 +2793,35 @@
       "graph_extracted": {
         "contains_gold": 0.0,
         "exact_match": 0.0,
-        "f1": 0.0,
+        "f1": 0.6667,
         "abstained": false,
-        "answer": "Hubba bint",
+        "answer": "Beatrice of Castile",
         "path": {
           "answer_in_graph": false,
           "path_found": false,
           "path_len": null,
           "path_faithful": false
         },
-        "n_triples_total": 28,
-        "n_triples_used": 16
+        "n_triples_total": 64,
+        "n_triples_used": 9
       },
-      "question": "Who is Blanche Of Portugal (1259–1321)'s paternal grandmother?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.6667,
+        "abstained": false,
+        "answer": "Beatrice of Castile",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "e618b2c608c911ebbd92ac1f6bf848b6",
+      "question": "Who lived longer, Giuseppe Cesari or Nicos Poulantzas?",
       "qtype": "comparison",
       "n_hops": 4,
       "gold": "Giuseppe Cesari",
@@ -2193,24 +2847,37 @@
         "n_triples_used": 4
       },
       "graph_extracted": {
-        "contains_gold": 0.0,
-        "exact_match": 0.0,
-        "f1": 0.0,
-        "abstained": true,
-        "answer": "I don't know.",
+        "contains_gold": 1.0,
+        "exact_match": 1.0,
+        "f1": 1.0,
+        "abstained": false,
+        "answer": "Giuseppe Cesari",
         "path": {
           "answer_in_graph": true,
           "path_found": true,
           "path_len": 0,
           "path_faithful": true
         },
-        "n_triples_total": 57,
-        "n_triples_used": 34
+        "n_triples_total": 51,
+        "n_triples_used": 12
       },
-      "question": "Who lived longer, Giuseppe Cesari or Nicos Poulantzas?"
+      "hybrid": {
+        "contains_gold": 1.0,
+        "exact_match": 1.0,
+        "f1": 1.0,
+        "abstained": false,
+        "answer": "Giuseppe Cesari",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 0,
+          "path_faithful": true
+        }
+      }
     },
     {
       "qid": "d71f453b085811ebbd5bac1f6bf848b6",
+      "question": "Are director of film Nights On The Road and director of film Swann In Love (Film) from the same country?",
       "qtype": "bridge_comparison",
       "n_hops": 4,
       "gold": "yes",
@@ -2247,13 +2914,26 @@
           "path_len": null,
           "path_faithful": false
         },
-        "n_triples_total": 31,
-        "n_triples_used": 21
+        "n_triples_total": 35,
+        "n_triples_used": 12
       },
-      "question": "Are director of film Nights On The Road and director of film Swann In Love (Film) from the same country?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": false,
+        "answer": "no",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "f7eb7e31088c11ebbd70ac1f6bf848b6",
+      "question": "Who is older, Aryeh Ben-Eliezer or Jason Pociask?",
       "qtype": "comparison",
       "n_hops": 2,
       "gold": "Aryeh Ben-Eliezer",
@@ -2290,13 +2970,26 @@
           "path_len": 0,
           "path_faithful": true
         },
-        "n_triples_total": 49,
-        "n_triples_used": 10
+        "n_triples_total": 46,
+        "n_triples_used": 12
       },
-      "question": "Who is older, Aryeh Ben-Eliezer or Jason Pociask?"
+      "hybrid": {
+        "contains_gold": 1.0,
+        "exact_match": 1.0,
+        "f1": 1.0,
+        "abstained": false,
+        "answer": "Aryeh Ben-Eliezer",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 0,
+          "path_faithful": true
+        }
+      }
     },
     {
       "qid": "e41c14820bd911eba7f7acde48001122",
+      "question": "Where does the director of film Man At Bath work at?",
       "qtype": "compositional",
       "n_hops": 2,
       "gold": "Cahiers du cinéma",
@@ -2333,13 +3026,26 @@
           "path_len": null,
           "path_faithful": false
         },
-        "n_triples_total": 59,
-        "n_triples_used": 33
+        "n_triples_total": 58,
+        "n_triples_used": 8
       },
-      "question": "Where does the director of film Man At Bath work at?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": false,
+        "answer": "culture entrepreneur",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "27e835ee0bb011ebab90acde48001122",
+      "question": "Who is Arthur Gore, 2Nd Earl Of Arran's paternal grandfather?",
       "qtype": "inference",
       "n_hops": 2,
       "gold": "Sir Arthur Gore, 2nd Baronet",
@@ -2359,30 +3065,43 @@
         "path": {
           "answer_in_graph": true,
           "path_found": true,
-          "path_len": 1,
+          "path_len": 0,
           "path_faithful": true
         },
         "n_triples_used": 2
       },
       "graph_extracted": {
-        "contains_gold": 0.0,
-        "exact_match": 0.0,
-        "f1": 0.0,
-        "abstained": true,
-        "answer": "I don't know.",
+        "contains_gold": 1.0,
+        "exact_match": 1.0,
+        "f1": 1.0,
+        "abstained": false,
+        "answer": "Sir Arthur Gore, 2nd Baronet",
         "path": {
           "answer_in_graph": true,
           "path_found": true,
-          "path_len": 2,
+          "path_len": 1,
           "path_faithful": true
         },
-        "n_triples_total": 115,
-        "n_triples_used": 100
+        "n_triples_total": 75,
+        "n_triples_used": 12
       },
-      "question": "Who is Arthur Gore, 2Nd Earl Of Arran's paternal grandfather?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": false,
+        "answer": "[4]",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 1,
+          "path_faithful": true
+        }
+      }
     },
     {
       "qid": "3f635554096511ebbdafac1f6bf848b6",
+      "question": "Are both Kaufland and Otrag located in the same country?",
       "qtype": "comparison",
       "n_hops": 2,
       "gold": "yes",
@@ -2408,24 +3127,37 @@
         "n_triples_used": 2
       },
       "graph_extracted": {
-        "contains_gold": 1.0,
-        "exact_match": 1.0,
-        "f1": 1.0,
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
         "abstained": false,
-        "answer": "yes",
+        "answer": "no",
         "path": {
           "answer_in_graph": false,
           "path_found": false,
           "path_len": null,
           "path_faithful": false
         },
-        "n_triples_total": 41,
+        "n_triples_total": 53,
         "n_triples_used": 11
       },
-      "question": "Are both Kaufland and Otrag located in the same country?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": false,
+        "answer": "no",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "b69ad95c08ad11ebbd83ac1f6bf848b6",
+      "question": "Which film came out earlier, Aanaval Mothiram or Heroes Of The Street?",
       "qtype": "comparison",
       "n_hops": 2,
       "gold": "Heroes Of The Street",
@@ -2451,24 +3183,37 @@
         "n_triples_used": 2
       },
       "graph_extracted": {
-        "contains_gold": 0.0,
-        "exact_match": 0.0,
-        "f1": 0.5,
+        "contains_gold": 1.0,
+        "exact_match": 1.0,
+        "f1": 1.0,
         "abstained": false,
-        "answer": "Heroes",
+        "answer": "Heroes of the Street",
         "path": {
           "answer_in_graph": true,
           "path_found": true,
           "path_len": 0,
           "path_faithful": true
         },
-        "n_triples_total": 25,
-        "n_triples_used": 17
+        "n_triples_total": 40,
+        "n_triples_used": 12
       },
-      "question": "Which film came out earlier, Aanaval Mothiram or Heroes Of The Street?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": false,
+        "answer": "Aanaval Mothiram",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 0,
+          "path_faithful": true
+        }
+      }
     },
     {
       "qid": "931a85420bdd11eba7f7acde48001122",
+      "question": "Where was the father of Lord Patrick Crichton-Stuart born?",
       "qtype": "compositional",
       "n_hops": 2,
       "gold": "London",
@@ -2488,7 +3233,7 @@
         "path": {
           "answer_in_graph": true,
           "path_found": true,
-          "path_len": 2,
+          "path_len": 1,
           "path_faithful": true
         },
         "n_triples_used": 2
@@ -2505,13 +3250,26 @@
           "path_len": null,
           "path_faithful": false
         },
-        "n_triples_total": 56,
-        "n_triples_used": 32
+        "n_triples_total": 53,
+        "n_triples_used": 11
       },
-      "question": "Where was the father of Lord Patrick Crichton-Stuart born?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": true,
+        "answer": "I don't know.",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "0bbded440bda11eba7f7acde48001122",
+      "question": "Which country the director of film Daadagiri is from?",
       "qtype": "compositional",
       "n_hops": 2,
       "gold": "Pakistan",
@@ -2537,24 +3295,37 @@
         "n_triples_used": 2
       },
       "graph_extracted": {
-        "contains_gold": 1.0,
-        "exact_match": 1.0,
-        "f1": 1.0,
-        "abstained": false,
-        "answer": "Pakistan",
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": true,
+        "answer": "I don't know.",
         "path": {
-          "answer_in_graph": true,
-          "path_found": true,
-          "path_len": 2,
-          "path_faithful": true
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
         },
-        "n_triples_total": 44,
-        "n_triples_used": 16
+        "n_triples_total": 43,
+        "n_triples_used": 12
       },
-      "question": "Which country the director of film Daadagiri is from?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": true,
+        "answer": "I don't know.",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "258867240bdd11eba7f7acde48001122",
+      "question": "Where was the wife of Douglas Leiterman born?",
       "qtype": "compositional",
       "n_hops": 2,
       "gold": "Winnipeg, Manitoba",
@@ -2583,21 +3354,34 @@
         "contains_gold": 0.0,
         "exact_match": 0.0,
         "f1": 0.0,
-        "abstained": false,
-        "answer": "Berlin",
+        "abstained": true,
+        "answer": "I don't know.",
         "path": {
           "answer_in_graph": false,
           "path_found": false,
           "path_len": null,
           "path_faithful": false
         },
-        "n_triples_total": 78,
-        "n_triples_used": 53
+        "n_triples_total": 72,
+        "n_triples_used": 8
       },
-      "question": "Where was the wife of Douglas Leiterman born?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": false,
+        "answer": "[11]",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "3cbd107e0bde11eba7f7acde48001122",
+      "question": "What is the place of birth of the performer of song Who...?",
       "qtype": "compositional",
       "n_hops": 2,
       "gold": "Fukuoka",
@@ -2616,9 +3400,9 @@
         "answer": "Fukuoka",
         "path": {
           "answer_in_graph": true,
-          "path_found": true,
-          "path_len": 2,
-          "path_faithful": true
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
         },
         "n_triples_used": 2
       },
@@ -2626,21 +3410,34 @@
         "contains_gold": 0.0,
         "exact_match": 0.0,
         "f1": 0.0,
-        "abstained": false,
-        "answer": "The Bronx",
+        "abstained": true,
+        "answer": "I don't know.",
         "path": {
           "answer_in_graph": true,
-          "path_found": true,
-          "path_len": 2,
-          "path_faithful": true
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
         },
-        "n_triples_total": 64,
-        "n_triples_used": 48
+        "n_triples_total": 65,
+        "n_triples_used": 12
       },
-      "question": "What is the place of birth of the performer of song Who...?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": true,
+        "answer": "I don't know.",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "5e8240ea0bdd11eba7f7acde48001122",
+      "question": "Where was the place of death of the director of film Mole Men Against The Son Of Hercules?",
       "qtype": "compositional",
       "n_hops": 2,
       "gold": "Roma",
@@ -2677,13 +3474,26 @@
           "path_len": null,
           "path_faithful": false
         },
-        "n_triples_total": 24,
-        "n_triples_used": 24
+        "n_triples_total": 26,
+        "n_triples_used": 12
       },
-      "question": "Where was the place of death of the director of film Mole Men Against The Son Of Hercules?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": true,
+        "answer": "I don't know.",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "6638110e0bdb11eba7f7acde48001122",
+      "question": "Where was the father of Alexandre Gaydamak born?",
       "qtype": "compositional",
       "n_hops": 2,
       "gold": "Moscow, USSR",
@@ -2703,7 +3513,7 @@
         "path": {
           "answer_in_graph": true,
           "path_found": true,
-          "path_len": 2,
+          "path_len": 1,
           "path_faithful": true
         },
         "n_triples_used": 2
@@ -2720,13 +3530,26 @@
           "path_len": null,
           "path_faithful": false
         },
-        "n_triples_total": 61,
-        "n_triples_used": 44
+        "n_triples_total": 55,
+        "n_triples_used": 8
       },
-      "question": "Where was the father of Alexandre Gaydamak born?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": false,
+        "answer": "What is the name of the person who is the only son of Arcadi Gaydamak?",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "7de9188c088b11ebbd6fac1f6bf848b6",
+      "question": "Which film has the director who died earlier, Toen 'T Licht Verdween or Boum Sur Paris?",
       "qtype": "bridge_comparison",
       "n_hops": 4,
       "gold": "Toen 'T Licht Verdween",
@@ -2754,22 +3577,35 @@
       "graph_extracted": {
         "contains_gold": 0.0,
         "exact_match": 0.0,
-        "f1": 0.3333,
+        "f1": 0.5714,
         "abstained": false,
-        "answer": "Toen't licht",
+        "answer": "Toen't licht verdween",
         "path": {
           "answer_in_graph": true,
           "path_found": true,
           "path_len": 0,
           "path_faithful": true
         },
-        "n_triples_total": 34,
-        "n_triples_used": 20
+        "n_triples_total": 42,
+        "n_triples_used": 12
       },
-      "question": "Which film has the director who died earlier, Toen 'T Licht Verdween or Boum Sur Paris?"
+      "hybrid": {
+        "contains_gold": 1.0,
+        "exact_match": 1.0,
+        "f1": 1.0,
+        "abstained": false,
+        "answer": "Toen 't licht verdween",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 0,
+          "path_faithful": true
+        }
+      }
     },
     {
       "qid": "3972d2b60baf11ebab90acde48001122",
+      "question": "Who is Gaston, Duke Of Orléans's paternal grandmother?",
       "qtype": "inference",
       "n_hops": 2,
       "gold": "Jeanne d'Albret",
@@ -2798,21 +3634,34 @@
         "contains_gold": 0.0,
         "exact_match": 0.0,
         "f1": 0.0,
-        "abstained": false,
-        "answer": "Hubba bint",
+        "abstained": true,
+        "answer": "I don't know.",
         "path": {
           "answer_in_graph": false,
           "path_found": false,
           "path_len": null,
           "path_faithful": false
         },
-        "n_triples_total": 77,
-        "n_triples_used": 24
+        "n_triples_total": 93,
+        "n_triples_used": 12
       },
-      "question": "Who is Gaston, Duke Of Orléans's paternal grandmother?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": false,
+        "answer": "Marie de' Medici",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "a8cbc4c40bdc11eba7f7acde48001122",
+      "question": "Where was the director of film The Half-Way Girl born?",
       "qtype": "compositional",
       "n_hops": 2,
       "gold": "New York",
@@ -2841,21 +3690,34 @@
         "contains_gold": 0.0,
         "exact_match": 0.0,
         "f1": 0.0,
-        "abstained": false,
-        "answer": "American",
+        "abstained": true,
+        "answer": "I don't know.",
         "path": {
           "answer_in_graph": false,
           "path_found": false,
           "path_len": null,
           "path_faithful": false
         },
-        "n_triples_total": 27,
-        "n_triples_used": 15
+        "n_triples_total": 35,
+        "n_triples_used": 6
       },
-      "question": "Where was the director of film The Half-Way Girl born?"
+      "hybrid": {
+        "contains_gold": 1.0,
+        "exact_match": 0.0,
+        "f1": 0.6667,
+        "abstained": false,
+        "answer": "New York, New York",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "32e50df00bb011ebab90acde48001122",
+      "question": "Who is the father-in-law of Sophia Of Wittelsbach?",
       "qtype": "inference",
       "n_hops": 2,
       "gold": "Louis II",
@@ -2885,20 +3747,33 @@
         "exact_match": 0.0,
         "f1": 0.0,
         "abstained": false,
-        "answer": "John Adams",
+        "answer": "Otto I Wittelsbach",
         "path": {
           "answer_in_graph": false,
           "path_found": false,
           "path_len": null,
           "path_faithful": false
         },
-        "n_triples_total": 44,
-        "n_triples_used": 31
+        "n_triples_total": 64,
+        "n_triples_used": 6
       },
-      "question": "Who is the father-in-law of Sophia Of Wittelsbach?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": false,
+        "answer": "Landgrave Hermann I of Thuringia",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "deb907f80bdd11eba7f7acde48001122",
+      "question": "Where was the place of death of Lambert I, Count Of Louvain's father?",
       "qtype": "compositional",
       "n_hops": 2,
       "gold": "Bohemia",
@@ -2930,18 +3805,31 @@
         "abstained": true,
         "answer": "I don't know.",
         "path": {
-          "answer_in_graph": true,
-          "path_found": true,
-          "path_len": 3,
-          "path_faithful": true
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
         },
-        "n_triples_total": 91,
-        "n_triples_used": 76
+        "n_triples_total": 97,
+        "n_triples_used": 12
       },
-      "question": "Where was the place of death of Lambert I, Count Of Louvain's father?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": false,
+        "answer": "Florennes, County of Namur, Duchy of Lower Lorraine, Holy Roman Empire",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "b81fbe620bdc11eba7f7acde48001122",
+      "question": "Where was the director of film Highway Dragnet born?",
       "qtype": "compositional",
       "n_hops": 2,
       "gold": "Gura Humorului",
@@ -2978,13 +3866,26 @@
           "path_len": null,
           "path_faithful": false
         },
-        "n_triples_total": 38,
-        "n_triples_used": 27
+        "n_triples_total": 41,
+        "n_triples_used": 9
       },
-      "question": "Where was the director of film Highway Dragnet born?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": true,
+        "answer": "I don't know.",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "3717c0600bde11eba7f7acde48001122",
+      "question": "Where did Prince Gustav Of Thurn And Taxis (1848–1914)'s mother die?",
       "qtype": "compositional",
       "n_hops": 2,
       "gold": "Meran",
@@ -3021,13 +3922,26 @@
           "path_len": null,
           "path_faithful": false
         },
-        "n_triples_total": 31,
-        "n_triples_used": 3
+        "n_triples_total": 58,
+        "n_triples_used": 12
       },
-      "question": "Where did Prince Gustav Of Thurn And Taxis (1848–1914)'s mother die?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": true,
+        "answer": "I don't know.",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "0f1ac1a00bdb11eba7f7acde48001122",
+      "question": "What is the award that the performer of song Sunday Papers earned?",
       "qtype": "compositional",
       "n_hops": 2,
       "gold": "Grammy",
@@ -3053,24 +3967,37 @@
         "n_triples_used": 2
       },
       "graph_extracted": {
-        "contains_gold": 0.0,
+        "contains_gold": 1.0,
         "exact_match": 0.0,
-        "f1": 0.0,
-        "abstained": true,
-        "answer": "I don't know.",
+        "f1": 0.6667,
+        "abstained": false,
+        "answer": "Grammy Award",
         "path": {
-          "answer_in_graph": false,
-          "path_found": false,
-          "path_len": null,
-          "path_faithful": false
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 0,
+          "path_faithful": true
         },
-        "n_triples_total": 73,
-        "n_triples_used": 35
+        "n_triples_total": 66,
+        "n_triples_used": 7
       },
-      "question": "What is the award that the performer of song Sunday Papers earned?"
+      "hybrid": {
+        "contains_gold": 1.0,
+        "exact_match": 0.0,
+        "f1": 0.6667,
+        "abstained": false,
+        "answer": "Grammy Award",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 0,
+          "path_faithful": true
+        }
+      }
     },
     {
       "qid": "f420d4a008a311ebbd7cac1f6bf848b6",
+      "question": "Which film has the director born first, Antonieta or Dodging The Dole?",
       "qtype": "bridge_comparison",
       "n_hops": 4,
       "gold": "Dodging The Dole",
@@ -3107,13 +4034,26 @@
           "path_len": 0,
           "path_faithful": true
         },
-        "n_triples_total": 75,
-        "n_triples_used": 14
+        "n_triples_total": 58,
+        "n_triples_used": 12
       },
-      "question": "Which film has the director born first, Antonieta or Dodging The Dole?"
+      "hybrid": {
+        "contains_gold": 1.0,
+        "exact_match": 1.0,
+        "f1": 1.0,
+        "abstained": false,
+        "answer": "Dodging the Dole",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 0,
+          "path_faithful": true
+        }
+      }
     },
     {
       "qid": "6638a0f0084e11ebbd56ac1f6bf848b6",
+      "question": "Are both Nikolsk Airport and Svobodny Airport located in the same country?",
       "qtype": "comparison",
       "n_hops": 2,
       "gold": "yes",
@@ -3150,13 +4090,26 @@
           "path_len": null,
           "path_faithful": false
         },
-        "n_triples_total": 22,
-        "n_triples_used": 18
+        "n_triples_total": 35,
+        "n_triples_used": 9
       },
-      "question": "Are both Nikolsk Airport and Svobodny Airport located in the same country?"
+      "hybrid": {
+        "contains_gold": 1.0,
+        "exact_match": 1.0,
+        "f1": 1.0,
+        "abstained": false,
+        "answer": "yes",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "07388c7c0bb011ebab90acde48001122",
+      "question": "Who is the maternal grandfather of Amadeus Vii, Count Of Savoy?",
       "qtype": "inference",
       "n_hops": 2,
       "gold": "Peter I",
@@ -3185,21 +4138,34 @@
         "contains_gold": 0.0,
         "exact_match": 0.0,
         "f1": 0.0,
-        "abstained": true,
-        "answer": "I don't know.",
+        "abstained": false,
+        "answer": "Amadeus VII",
         "path": {
           "answer_in_graph": false,
           "path_found": false,
           "path_len": null,
           "path_faithful": false
         },
-        "n_triples_total": 58,
-        "n_triples_used": 38
+        "n_triples_total": 75,
+        "n_triples_used": 12
       },
-      "question": "Who is the maternal grandfather of Amadeus Vii, Count Of Savoy?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": false,
+        "answer": "Amadeus VI",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "83ff07cd096711ebbdafac1f6bf848b6",
+      "question": "Are both businesses, Telus and Ztr Control Systems, located in the same country?",
       "qtype": "comparison",
       "n_hops": 2,
       "gold": "yes",
@@ -3225,24 +4191,37 @@
         "n_triples_used": 2
       },
       "graph_extracted": {
-        "contains_gold": 1.0,
-        "exact_match": 1.0,
-        "f1": 1.0,
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
         "abstained": false,
-        "answer": "yes",
+        "answer": "no",
         "path": {
           "answer_in_graph": false,
           "path_found": false,
           "path_len": null,
           "path_faithful": false
         },
-        "n_triples_total": 60,
-        "n_triples_used": 18
+        "n_triples_total": 39,
+        "n_triples_used": 5
       },
-      "question": "Are both businesses, Telus and Ztr Control Systems, located in the same country?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": false,
+        "answer": "no",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "7a57c5d2089111ebbd73ac1f6bf848b6",
+      "question": "Do both films, Dial M For Murder and Marius (1931 Film), have the directors who are from the same country?",
       "qtype": "bridge_comparison",
       "n_hops": 6,
       "gold": "yes",
@@ -3271,21 +4250,34 @@
         "contains_gold": 0.0,
         "exact_match": 0.0,
         "f1": 0.0,
-        "abstained": true,
-        "answer": "I don't know.",
+        "abstained": false,
+        "answer": "no",
         "path": {
           "answer_in_graph": false,
           "path_found": false,
           "path_len": null,
           "path_faithful": false
         },
-        "n_triples_total": 128,
-        "n_triples_used": 76
+        "n_triples_total": 90,
+        "n_triples_used": 12
       },
-      "question": "Do both films, Dial M For Murder and Marius (1931 Film), have the directors who are from the same country?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": false,
+        "answer": "no",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "42f6d3b208b911ebbd88ac1f6bf848b6",
+      "question": "Who is older, Dyson Parody or Gene Watson?",
       "qtype": "comparison",
       "n_hops": 2,
       "gold": "Gene Watson",
@@ -3322,13 +4314,26 @@
           "path_len": 0,
           "path_faithful": true
         },
-        "n_triples_total": 28,
-        "n_triples_used": 5
+        "n_triples_total": 38,
+        "n_triples_used": 10
       },
-      "question": "Who is older, Dyson Parody or Gene Watson?"
+      "hybrid": {
+        "contains_gold": 1.0,
+        "exact_match": 1.0,
+        "f1": 1.0,
+        "abstained": false,
+        "answer": "Gene Watson",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 0,
+          "path_faithful": true
+        }
+      }
     },
     {
       "qid": "f1ff478c089011ebbd72ac1f6bf848b6",
+      "question": "Are both directors of films The Princess Bride (Film) and I Never Sang For My Father from the same country?",
       "qtype": "bridge_comparison",
       "n_hops": 4,
       "gold": "yes",
@@ -3365,13 +4370,26 @@
           "path_len": null,
           "path_faithful": false
         },
-        "n_triples_total": 81,
-        "n_triples_used": 42
+        "n_triples_total": 77,
+        "n_triples_used": 12
       },
-      "question": "Are both directors of films The Princess Bride (Film) and I Never Sang For My Father from the same country?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": false,
+        "answer": "I Never Sang for My Father",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "6b55ac320bdb11eba7f7acde48001122",
+      "question": "When did Prince John Konstantinovich Of Russia's mother die?",
       "qtype": "compositional",
       "n_hops": 2,
       "gold": "24 March 1927",
@@ -3408,13 +4426,26 @@
           "path_len": null,
           "path_faithful": false
         },
-        "n_triples_total": 83,
-        "n_triples_used": 11
+        "n_triples_total": 78,
+        "n_triples_used": 12
       },
-      "question": "When did Prince John Konstantinovich Of Russia's mother die?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": false,
+        "answer": "Prince Constantine Constantinovich of Russia",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "424d56700bde11eba7f7acde48001122",
+      "question": "Which country Audofleda's husband is from?",
       "qtype": "compositional",
       "n_hops": 2,
       "gold": "Ostrogothic Kingdom",
@@ -3446,18 +4477,31 @@
         "abstained": true,
         "answer": "I don't know.",
         "path": {
-          "answer_in_graph": false,
-          "path_found": false,
-          "path_len": null,
-          "path_faithful": false
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 1,
+          "path_faithful": true
         },
-        "n_triples_total": 83,
-        "n_triples_used": 21
+        "n_triples_total": 58,
+        "n_triples_used": 1
       },
-      "question": "Which country Audofleda's husband is from?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": true,
+        "answer": "I don't know.",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 1,
+          "path_faithful": true
+        }
+      }
     },
     {
       "qid": "5c0c69f80bdd11eba7f7acde48001122",
+      "question": "What is the place of birth of the director of film Letter To The King?",
       "qtype": "compositional",
       "n_hops": 2,
       "gold": "Kurdish",
@@ -3489,18 +4533,31 @@
         "abstained": true,
         "answer": "I don't know.",
         "path": {
-          "answer_in_graph": true,
-          "path_found": true,
-          "path_len": 2,
-          "path_faithful": true
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
         },
         "n_triples_total": 17,
         "n_triples_used": 7
       },
-      "question": "What is the place of birth of the director of film Letter To The King?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": true,
+        "answer": "I don't know.",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "ac786909087411ebbd67ac1f6bf848b6",
+      "question": "Are both bands, Snowman (Band) and Jessamine (Band), from the same country?",
       "qtype": "comparison",
       "n_hops": 2,
       "gold": "no",
@@ -3537,13 +4594,26 @@
           "path_len": 0,
           "path_faithful": true
         },
-        "n_triples_total": 34,
-        "n_triples_used": 15
+        "n_triples_total": 27,
+        "n_triples_used": 3
       },
-      "question": "Are both bands, Snowman (Band) and Jessamine (Band), from the same country?"
+      "hybrid": {
+        "contains_gold": 1.0,
+        "exact_match": 1.0,
+        "f1": 1.0,
+        "abstained": false,
+        "answer": "no",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 0,
+          "path_faithful": true
+        }
+      }
     },
     {
       "qid": "29427eea0bdd11eba7f7acde48001122",
+      "question": "Where was the performer of song God (John Lennon Song) born?",
       "qtype": "compositional",
       "n_hops": 2,
       "gold": "Liverpool",
@@ -3572,21 +4642,34 @@
         "contains_gold": 0.0,
         "exact_match": 0.0,
         "f1": 0.0,
-        "abstained": false,
-        "answer": "Nanterre",
+        "abstained": true,
+        "answer": "I don't know.",
         "path": {
-          "answer_in_graph": true,
-          "path_found": true,
-          "path_len": 1,
-          "path_faithful": true
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
         },
-        "n_triples_total": 71,
-        "n_triples_used": 50
+        "n_triples_total": 77,
+        "n_triples_used": 12
       },
-      "question": "Where was the performer of song God (John Lennon Song) born?"
+      "hybrid": {
+        "contains_gold": 1.0,
+        "exact_match": 1.0,
+        "f1": 1.0,
+        "abstained": false,
+        "answer": "Liverpool",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "d370f0b0085711ebbd5aac1f6bf848b6",
+      "question": "Which film has the director who died earlier, Captain Kidd And The Slave Girl or Relax Freddie?",
       "qtype": "bridge_comparison",
       "n_hops": 4,
       "gold": "Captain Kidd And The Slave Girl",
@@ -3623,13 +4706,26 @@
           "path_len": 0,
           "path_faithful": true
         },
-        "n_triples_total": 35,
-        "n_triples_used": 17
+        "n_triples_total": 41,
+        "n_triples_used": 12
       },
-      "question": "Which film has the director who died earlier, Captain Kidd And The Slave Girl or Relax Freddie?"
+      "hybrid": {
+        "contains_gold": 1.0,
+        "exact_match": 1.0,
+        "f1": 1.0,
+        "abstained": false,
+        "answer": "Captain Kidd and the Slave Girl",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 0,
+          "path_faithful": true
+        }
+      }
     },
     {
       "qid": "a9f9985a09a211ebbdb0ac1f6bf848b6",
+      "question": "Which song was released more recently, Go Ahead And Break My Heart or Knee Deep In My Heart?",
       "qtype": "comparison",
       "n_hops": 2,
       "gold": "Go Ahead And Break My Heart",
@@ -3655,24 +4751,37 @@
         "n_triples_used": 2
       },
       "graph_extracted": {
-        "contains_gold": 0.0,
-        "exact_match": 0.0,
-        "f1": 0.0,
-        "abstained": true,
-        "answer": "I don't know.",
+        "contains_gold": 1.0,
+        "exact_match": 1.0,
+        "f1": 1.0,
+        "abstained": false,
+        "answer": "Go Ahead and Break My Heart",
         "path": {
           "answer_in_graph": true,
           "path_found": true,
           "path_len": 0,
           "path_faithful": true
         },
-        "n_triples_total": 112,
-        "n_triples_used": 93
+        "n_triples_total": 96,
+        "n_triples_used": 12
       },
-      "question": "Which song was released more recently, Go Ahead And Break My Heart or Knee Deep In My Heart?"
+      "hybrid": {
+        "contains_gold": 1.0,
+        "exact_match": 1.0,
+        "f1": 1.0,
+        "abstained": false,
+        "answer": "Go Ahead and Break My Heart",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 0,
+          "path_faithful": true
+        }
+      }
     },
     {
       "qid": "53ab316c08b911ebbd88ac1f6bf848b6",
+      "question": "Which film has the director who died later, The Fatal Mistake or The Devil'S Hairpin?",
       "qtype": "bridge_comparison",
       "n_hops": 4,
       "gold": "The Devil'S Hairpin",
@@ -3709,13 +4818,26 @@
           "path_len": 0,
           "path_faithful": true
         },
-        "n_triples_total": 41,
-        "n_triples_used": 20
+        "n_triples_total": 49,
+        "n_triples_used": 12
       },
-      "question": "Which film has the director who died later, The Fatal Mistake or The Devil'S Hairpin?"
+      "hybrid": {
+        "contains_gold": 1.0,
+        "exact_match": 1.0,
+        "f1": 1.0,
+        "abstained": false,
+        "answer": "The Devil'S Hairpin",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 0,
+          "path_faithful": true
+        }
+      }
     },
     {
       "qid": "bc633e2c0baf11ebab90acde48001122",
+      "question": "Who is Maria Luisa Of Savoy's father-in-law?",
       "qtype": "inference",
       "n_hops": 2,
       "gold": "Louis, Grand Dauphin",
@@ -3745,20 +4867,33 @@
         "exact_match": 0.0,
         "f1": 0.0,
         "abstained": false,
-        "answer": "Ogawa Mataji",
+        "answer": "Philip V",
         "path": {
           "answer_in_graph": false,
           "path_found": false,
           "path_len": null,
           "path_faithful": false
         },
-        "n_triples_total": 94,
-        "n_triples_used": 52
+        "n_triples_total": 73,
+        "n_triples_used": 12
       },
-      "question": "Who is Maria Luisa Of Savoy's father-in-law?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": false,
+        "answer": "Treaty of Fontainebleau, Napoleon incorporated Etruria to his domains.",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "2b4bd5020baf11ebab90acde48001122",
+      "question": "Who is the paternal grandfather of Kujō Yoritsugu?",
       "qtype": "inference",
       "n_hops": 2,
       "gold": "Kujō Michiie",
@@ -3777,8 +4912,8 @@
         "answer": "Kuj Michiie",
         "path": {
           "answer_in_graph": true,
-          "path_found": false,
-          "path_len": null,
+          "path_found": true,
+          "path_len": 2,
           "path_faithful": false
         },
         "n_triples_used": 2
@@ -3788,20 +4923,33 @@
         "exact_match": 0.0,
         "f1": 0.0,
         "abstained": false,
-        "answer": "Muttalib Shaybah ibn Hashim",
+        "answer": "Tom Hawkins",
         "path": {
           "answer_in_graph": false,
           "path_found": false,
           "path_len": null,
           "path_faithful": false
         },
-        "n_triples_total": 34,
-        "n_triples_used": 17
+        "n_triples_total": 43,
+        "n_triples_used": 4
       },
-      "question": "Who is the paternal grandfather of Kujō Yoritsugu?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.5,
+        "abstained": false,
+        "answer": "Kuj Michiie",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "3647118c0bdd11eba7f7acde48001122",
+      "question": "What is the place of birth of the director of film Marianela (1940 Film)?",
       "qtype": "compositional",
       "n_hops": 2,
       "gold": "Madrid",
@@ -3827,24 +4975,37 @@
         "n_triples_used": 2
       },
       "graph_extracted": {
-        "contains_gold": 0.0,
-        "exact_match": 0.0,
-        "f1": 0.0,
-        "abstained": true,
-        "answer": "I don't know.",
+        "contains_gold": 1.0,
+        "exact_match": 1.0,
+        "f1": 1.0,
+        "abstained": false,
+        "answer": "Madrid",
         "path": {
           "answer_in_graph": true,
           "path_found": true,
           "path_len": 2,
           "path_faithful": true
         },
-        "n_triples_total": 28,
-        "n_triples_used": 20
+        "n_triples_total": 31,
+        "n_triples_used": 9
       },
-      "question": "What is the place of birth of the director of film Marianela (1940 Film)?"
+      "hybrid": {
+        "contains_gold": 1.0,
+        "exact_match": 1.0,
+        "f1": 1.0,
+        "abstained": false,
+        "answer": "Madrid",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 2,
+          "path_faithful": true
+        }
+      }
     },
     {
       "qid": "d6074911090011ebbdadac1f6bf848b6",
+      "question": "Which film came out first, Repeated Absences or She Wore A Yellow Ribbon?",
       "qtype": "comparison",
       "n_hops": 2,
       "gold": "She Wore A Yellow Ribbon",
@@ -3881,13 +5042,26 @@
           "path_len": 0,
           "path_faithful": true
         },
-        "n_triples_total": 88,
-        "n_triples_used": 56
+        "n_triples_total": 86,
+        "n_triples_used": 12
       },
-      "question": "Which film came out first, Repeated Absences or She Wore A Yellow Ribbon?"
+      "hybrid": {
+        "contains_gold": 1.0,
+        "exact_match": 1.0,
+        "f1": 1.0,
+        "abstained": false,
+        "answer": "She Wore a Yellow Ribbon",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 0,
+          "path_faithful": true
+        }
+      }
     },
     {
       "qid": "146b7443086611ebbd5eac1f6bf848b6",
+      "question": "Who lived longer, Edward Dearle or Michael Doeberl?",
       "qtype": "comparison",
       "n_hops": 4,
       "gold": "Edward Dearle",
@@ -3924,13 +5098,26 @@
           "path_len": 0,
           "path_faithful": true
         },
-        "n_triples_total": 23,
-        "n_triples_used": 13
+        "n_triples_total": 26,
+        "n_triples_used": 8
       },
-      "question": "Who lived longer, Edward Dearle or Michael Doeberl?"
+      "hybrid": {
+        "contains_gold": 1.0,
+        "exact_match": 1.0,
+        "f1": 1.0,
+        "abstained": false,
+        "answer": "Edward Dearle",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 0,
+          "path_faithful": true
+        }
+      }
     },
     {
       "qid": "ea1fc06c0bda11eba7f7acde48001122",
+      "question": "Where does Karin Stoltenberg's husband work at?",
       "qtype": "compositional",
       "n_hops": 2,
       "gold": "United Nations",
@@ -3950,7 +5137,7 @@
         "path": {
           "answer_in_graph": true,
           "path_found": true,
-          "path_len": 2,
+          "path_len": 1,
           "path_faithful": true
         },
         "n_triples_used": 2
@@ -3959,21 +5146,34 @@
         "contains_gold": 0.0,
         "exact_match": 0.0,
         "f1": 0.0,
-        "abstained": true,
-        "answer": "I don't know.",
+        "abstained": false,
+        "answer": "Erdut Agreement",
         "path": {
           "answer_in_graph": false,
           "path_found": false,
           "path_len": null,
           "path_faithful": false
         },
-        "n_triples_total": 46,
-        "n_triples_used": 7
+        "n_triples_total": 44,
+        "n_triples_used": 11
       },
-      "question": "Where does Karin Stoltenberg's husband work at?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": false,
+        "answer": "Norwegian government",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "00c75ffc0bde11eba7f7acde48001122",
+      "question": "Where was the director of film Lettre Ouverte born?",
       "qtype": "compositional",
       "n_hops": 2,
       "gold": "Paris",
@@ -4005,18 +5205,31 @@
         "abstained": false,
         "answer": "Alexandria",
         "path": {
-          "answer_in_graph": true,
-          "path_found": true,
-          "path_len": 2,
-          "path_faithful": true
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
         },
-        "n_triples_total": 32,
-        "n_triples_used": 23
+        "n_triples_total": 43,
+        "n_triples_used": 11
       },
-      "question": "Where was the director of film Lettre Ouverte born?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": false,
+        "answer": "Alexandria",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "94198d580bb011ebab90acde48001122",
+      "question": "Who is William Ii, Count Of Flanders's paternal grandmother?",
       "qtype": "inference",
       "n_hops": 2,
       "gold": "Mathilde of Bourbon",
@@ -4036,7 +5249,7 @@
         "path": {
           "answer_in_graph": true,
           "path_found": true,
-          "path_len": 2,
+          "path_len": 1,
           "path_faithful": true
         },
         "n_triples_used": 2
@@ -4045,21 +5258,34 @@
         "contains_gold": 0.0,
         "exact_match": 0.0,
         "f1": 0.0,
-        "abstained": false,
-        "answer": "Hubba bint",
+        "abstained": true,
+        "answer": "I don't know.",
         "path": {
           "answer_in_graph": false,
           "path_found": false,
           "path_len": null,
           "path_faithful": false
         },
-        "n_triples_total": 61,
-        "n_triples_used": 47
+        "n_triples_total": 62,
+        "n_triples_used": 12
       },
-      "question": "Who is William Ii, Count Of Flanders's paternal grandmother?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.3333,
+        "abstained": false,
+        "answer": "Marie of Hohenstaufen",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "71d8e20e0bdb11eba7f7acde48001122",
+      "question": "What is the place of birth of Clara Novello's father?",
       "qtype": "compositional",
       "n_hops": 2,
       "gold": "London",
@@ -4078,9 +5304,9 @@
         "answer": "London",
         "path": {
           "answer_in_graph": true,
-          "path_found": false,
-          "path_len": null,
-          "path_faithful": false
+          "path_found": true,
+          "path_len": 1,
+          "path_faithful": true
         },
         "n_triples_used": 2
       },
@@ -4088,21 +5314,34 @@
         "contains_gold": 0.0,
         "exact_match": 0.0,
         "f1": 0.0,
-        "abstained": true,
-        "answer": "I don't know.",
+        "abstained": false,
+        "answer": "Cosenza",
         "path": {
           "answer_in_graph": false,
           "path_found": false,
           "path_len": null,
           "path_faithful": false
         },
-        "n_triples_total": 29,
+        "n_triples_total": 38,
         "n_triples_used": 12
       },
-      "question": "What is the place of birth of Clara Novello's father?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": false,
+        "answer": "Cosenza",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "0323cdea090d11ebbdadac1f6bf848b6",
+      "question": "Which film came out earlier, Emmy Of Stork'S Nest or Indira Vizha?",
       "qtype": "comparison",
       "n_hops": 2,
       "gold": "Emmy Of Stork'S Nest",
@@ -4128,24 +5367,37 @@
         "n_triples_used": 2
       },
       "graph_extracted": {
-        "contains_gold": 0.0,
-        "exact_match": 0.0,
-        "f1": 0.4,
+        "contains_gold": 1.0,
+        "exact_match": 1.0,
+        "f1": 1.0,
         "abstained": false,
-        "answer": "Emmy",
+        "answer": "Emmy of Stork's Nest",
         "path": {
           "answer_in_graph": true,
           "path_found": true,
           "path_len": 0,
           "path_faithful": true
         },
-        "n_triples_total": 63,
-        "n_triples_used": 42
+        "n_triples_total": 60,
+        "n_triples_used": 7
       },
-      "question": "Which film came out earlier, Emmy Of Stork'S Nest or Indira Vizha?"
+      "hybrid": {
+        "contains_gold": 1.0,
+        "exact_match": 1.0,
+        "f1": 1.0,
+        "abstained": false,
+        "answer": "Emmy of Stork's Nest",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 0,
+          "path_faithful": true
+        }
+      }
     },
     {
       "qid": "f7c153ce092e11ebbdaeac1f6bf848b6",
+      "question": "Which film came out first, Celine: Through The Eyes Of The World or Dilan 1991?",
       "qtype": "comparison",
       "n_hops": 2,
       "gold": "Celine: Through The Eyes Of The World",
@@ -4173,22 +5425,35 @@
       "graph_extracted": {
         "contains_gold": 0.0,
         "exact_match": 0.0,
-        "f1": 0.0,
+        "f1": 0.8889,
         "abstained": false,
-        "answer": "Dilan 1991",
+        "answer": "Through the Eyes of the World",
         "path": {
           "answer_in_graph": true,
           "path_found": true,
           "path_len": 0,
           "path_faithful": true
         },
-        "n_triples_total": 43,
-        "n_triples_used": 32
+        "n_triples_total": 50,
+        "n_triples_used": 8
       },
-      "question": "Which film came out first, Celine: Through The Eyes Of The World or Dilan 1991?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.6667,
+        "abstained": false,
+        "answer": "Through the Eyes of a Painter",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 0,
+          "path_faithful": true
+        }
+      }
     },
     {
       "qid": "0f44750808e411ebbda4ac1f6bf848b6",
+      "question": "Who was born earlier, Silas Hardy or Lee Mantle?",
       "qtype": "comparison",
       "n_hops": 2,
       "gold": "Lee Mantle",
@@ -4214,6 +5479,21 @@
         "n_triples_used": 2
       },
       "graph_extracted": {
+        "contains_gold": 1.0,
+        "exact_match": 1.0,
+        "f1": 1.0,
+        "abstained": false,
+        "answer": "Lee Mantle",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 0,
+          "path_faithful": true
+        },
+        "n_triples_total": 51,
+        "n_triples_used": 9
+      },
+      "hybrid": {
         "contains_gold": 0.0,
         "exact_match": 0.0,
         "f1": 0.0,
@@ -4224,14 +5504,12 @@
           "path_found": true,
           "path_len": 0,
           "path_faithful": true
-        },
-        "n_triples_total": 66,
-        "n_triples_used": 49
-      },
-      "question": "Who was born earlier, Silas Hardy or Lee Mantle?"
+        }
+      }
     },
     {
       "qid": "e701105e0bdd11eba7f7acde48001122",
+      "question": "Where was the place of burial of Albert Frederick, Duke Of Prussia's mother?",
       "qtype": "compositional",
       "n_hops": 2,
       "gold": "Königsberg",
@@ -4268,13 +5546,26 @@
           "path_len": null,
           "path_faithful": false
         },
-        "n_triples_total": 24,
-        "n_triples_used": 5
+        "n_triples_total": 27,
+        "n_triples_used": 7
       },
-      "question": "Where was the place of burial of Albert Frederick, Duke Of Prussia's mother?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": true,
+        "answer": "I don't know.",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "b5e9ef2c0bdd11eba7f7acde48001122",
+      "question": "Where was the place of death of Juan Carlos Gumucio's wife?",
       "qtype": "compositional",
       "n_hops": 2,
       "gold": "Homs",
@@ -4311,13 +5602,26 @@
           "path_len": null,
           "path_faithful": false
         },
-        "n_triples_total": 98,
-        "n_triples_used": 67
+        "n_triples_total": 92,
+        "n_triples_used": 12
       },
-      "question": "Where was the place of death of Juan Carlos Gumucio's wife?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": false,
+        "answer": "[11]",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "48c8f7f80bdd11eba7f7acde48001122",
+      "question": "Who is the father of the director of film Gramps Is In The Resistance?",
       "qtype": "compositional",
       "n_hops": 2,
       "gold": "Alain Poiré",
@@ -4346,21 +5650,34 @@
         "contains_gold": 0.0,
         "exact_match": 0.0,
         "f1": 0.0,
-        "abstained": false,
-        "answer": "Lars Eliasson",
+        "abstained": true,
+        "answer": "I don't know.",
         "path": {
           "answer_in_graph": false,
           "path_found": false,
           "path_len": null,
           "path_faithful": false
         },
-        "n_triples_total": 43,
-        "n_triples_used": 16
+        "n_triples_total": 38,
+        "n_triples_used": 5
       },
-      "question": "Who is the father of the director of film Gramps Is In The Resistance?"
+      "hybrid": {
+        "contains_gold": 1.0,
+        "exact_match": 1.0,
+        "f1": 1.0,
+        "abstained": false,
+        "answer": "Alain Poiré",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "aa0370860bdb11eba7f7acde48001122",
+      "question": "What is the place of birth of the performer of song Heaven (Namie Amuro Song)?",
       "qtype": "compositional",
       "n_hops": 2,
       "gold": "Naha, Okinawa",
@@ -4389,21 +5706,34 @@
         "contains_gold": 0.0,
         "exact_match": 0.0,
         "f1": 0.0,
-        "abstained": false,
-        "answer": "German soul singer",
+        "abstained": true,
+        "answer": "I don't know.",
         "path": {
-          "answer_in_graph": true,
-          "path_found": true,
-          "path_len": 1,
-          "path_faithful": true
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
         },
-        "n_triples_total": 91,
-        "n_triples_used": 71
+        "n_triples_total": 83,
+        "n_triples_used": 10
       },
-      "question": "What is the place of birth of the performer of song Heaven (Namie Amuro Song)?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": false,
+        "answer": "record",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "a5bed06e0bdc11eba7f7acde48001122",
+      "question": "What nationality is Philip Of Ibelin (1180–1227)'s mother?",
       "qtype": "compositional",
       "n_hops": 2,
       "gold": "Byzantine",
@@ -4440,13 +5770,26 @@
           "path_len": null,
           "path_faithful": false
         },
-        "n_triples_total": 45,
-        "n_triples_used": 3
+        "n_triples_total": 66,
+        "n_triples_used": 12
       },
-      "question": "What nationality is Philip Of Ibelin (1180–1227)'s mother?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": true,
+        "answer": "I don't know.",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "d13381ae08da11ebbd9cac1f6bf848b6",
+      "question": "Who was born later, Joseph J. Magliocco or Viktoriya Zeynep Güneş?",
       "qtype": "comparison",
       "n_hops": 2,
       "gold": "Viktoriya Zeynep Güneş",
@@ -4478,18 +5821,31 @@
         "abstained": false,
         "answer": "Viktoriya Zeynep Güneş",
         "path": {
-          "answer_in_graph": false,
-          "path_found": false,
-          "path_len": null,
-          "path_faithful": false
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 0,
+          "path_faithful": true
         },
-        "n_triples_total": 39,
-        "n_triples_used": 9
+        "n_triples_total": 41,
+        "n_triples_used": 12
       },
-      "question": "Who was born later, Joseph J. Magliocco or Viktoriya Zeynep Güneş?"
+      "hybrid": {
+        "contains_gold": 1.0,
+        "exact_match": 1.0,
+        "f1": 1.0,
+        "abstained": false,
+        "answer": "Viktoriya Zeynep Güneş",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 0,
+          "path_faithful": true
+        }
+      }
     },
     {
       "qid": "2294ccfc0bdc11eba7f7acde48001122",
+      "question": "When is the lead guitarist of List Of The Dillinger Escape Plan Band Members's birthday?",
       "qtype": "compositional",
       "n_hops": 2,
       "gold": "August 8, 1975",
@@ -4521,18 +5877,31 @@
         "abstained": true,
         "answer": "I don't know.",
         "path": {
-          "answer_in_graph": true,
-          "path_found": true,
-          "path_len": 1,
-          "path_faithful": true
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
         },
-        "n_triples_total": 103,
-        "n_triples_used": 62
+        "n_triples_total": 75,
+        "n_triples_used": 12
       },
-      "question": "When is the lead guitarist of List Of The Dillinger Escape Plan Band Members's birthday?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": true,
+        "answer": "I don't know.",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "e8d8f7200bdd11eba7f7acde48001122",
+      "question": "Where does Huma Abedin's husband work at?",
       "qtype": "compositional",
       "n_hops": 2,
       "gold": "Chuck Schumer",
@@ -4551,9 +5920,9 @@
         "answer": "Chuck Schumer",
         "path": {
           "answer_in_graph": true,
-          "path_found": false,
-          "path_len": null,
-          "path_faithful": false
+          "path_found": true,
+          "path_len": 2,
+          "path_faithful": true
         },
         "n_triples_used": 2
       },
@@ -4562,20 +5931,33 @@
         "exact_match": 0.0,
         "f1": 0.0,
         "abstained": false,
-        "answer": "U.S. Secretary",
+        "answer": "Hillary Clinton",
         "path": {
           "answer_in_graph": false,
           "path_found": false,
           "path_len": null,
           "path_faithful": false
         },
-        "n_triples_total": 61,
+        "n_triples_total": 46,
         "n_triples_used": 6
       },
-      "question": "Where does Huma Abedin's husband work at?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": false,
+        "answer": "Hillary Clinton",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "c2ccbd23087811ebbd67ac1f6bf848b6",
+      "question": "Are the movies About A Wife, A Dream And Another... and The Doolins Of Oklahoma, from the same country?",
       "qtype": "comparison",
       "n_hops": 2,
       "gold": "no",
@@ -4612,13 +5994,26 @@
           "path_len": 0,
           "path_faithful": true
         },
-        "n_triples_total": 45,
-        "n_triples_used": 3
+        "n_triples_total": 41,
+        "n_triples_used": 12
       },
-      "question": "Are the movies About A Wife, A Dream And Another... and The Doolins Of Oklahoma, from the same country?"
+      "hybrid": {
+        "contains_gold": 1.0,
+        "exact_match": 1.0,
+        "f1": 1.0,
+        "abstained": false,
+        "answer": "no",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "cf06000e094611ebbdaeac1f6bf848b6",
+      "question": "Which film came out earlier, Out Of The Rain or Les Résultats Du Féminisme?",
       "qtype": "comparison",
       "n_hops": 2,
       "gold": "Les Résultats Du Féminisme",
@@ -4656,12 +6051,25 @@
           "path_faithful": true
         },
         "n_triples_total": 19,
-        "n_triples_used": 15
+        "n_triples_used": 9
       },
-      "question": "Which film came out earlier, Out Of The Rain or Les Résultats Du Féminisme?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": false,
+        "answer": "Out of the Rain",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 0,
+          "path_faithful": true
+        }
+      }
     },
     {
       "qid": "844fe30c0bda11eba7f7acde48001122",
+      "question": "Where did Giacomo Feo's wife die?",
       "qtype": "compositional",
       "n_hops": 2,
       "gold": "Florence",
@@ -4698,13 +6106,26 @@
           "path_len": null,
           "path_faithful": false
         },
-        "n_triples_total": 66,
-        "n_triples_used": 1
+        "n_triples_total": 70,
+        "n_triples_used": 8
       },
-      "question": "Where did Giacomo Feo's wife die?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": false,
+        "answer": "Forl",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "c32ac4ca0bda11eba7f7acde48001122",
+      "question": "What is the place of birth of the director of film Swedenhielms?",
       "qtype": "compositional",
       "n_hops": 2,
       "gold": "Helsingfors",
@@ -4741,13 +6162,26 @@
           "path_len": 2,
           "path_faithful": true
         },
-        "n_triples_total": 46,
-        "n_triples_used": 31
+        "n_triples_total": 47,
+        "n_triples_used": 8
       },
-      "question": "What is the place of birth of the director of film Swedenhielms?"
+      "hybrid": {
+        "contains_gold": 1.0,
+        "exact_match": 1.0,
+        "f1": 1.0,
+        "abstained": false,
+        "answer": "Helsingfors",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 2,
+          "path_faithful": true
+        }
+      }
     },
     {
       "qid": "6021e2d80bde11eba7f7acde48001122",
+      "question": "Which country Jan Baptist Van Rensselaer's father is from?",
       "qtype": "compositional",
       "n_hops": 2,
       "gold": "Dutch",
@@ -4767,30 +6201,43 @@
         "path": {
           "answer_in_graph": true,
           "path_found": true,
-          "path_len": 2,
+          "path_len": 1,
           "path_faithful": true
         },
         "n_triples_used": 2
       },
       "graph_extracted": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": false,
+        "answer": "Amsterdam",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        },
+        "n_triples_total": 52,
+        "n_triples_used": 12
+      },
+      "hybrid": {
         "contains_gold": 1.0,
         "exact_match": 1.0,
         "f1": 1.0,
         "abstained": false,
         "answer": "Dutch",
         "path": {
-          "answer_in_graph": true,
-          "path_found": true,
-          "path_len": 1,
-          "path_faithful": true
-        },
-        "n_triples_total": 53,
-        "n_triples_used": 11
-      },
-      "question": "Which country Jan Baptist Van Rensselaer's father is from?"
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "8eaa7497095c11ebbdaeac1f6bf848b6",
+      "question": "Which film was released earlier, Sathyavan Savithri or Kids Of The Round Table?",
       "qtype": "comparison",
       "n_hops": 2,
       "gold": "Kids Of The Round Table",
@@ -4816,6 +6263,21 @@
         "n_triples_used": 2
       },
       "graph_extracted": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": false,
+        "answer": "Sathyavan Savithri",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 0,
+          "path_faithful": true
+        },
+        "n_triples_total": 65,
+        "n_triples_used": 12
+      },
+      "hybrid": {
         "contains_gold": 1.0,
         "exact_match": 1.0,
         "f1": 1.0,
@@ -4826,14 +6288,12 @@
           "path_found": true,
           "path_len": 0,
           "path_faithful": true
-        },
-        "n_triples_total": 83,
-        "n_triples_used": 36
-      },
-      "question": "Which film was released earlier, Sathyavan Savithri or Kids Of The Round Table?"
+        }
+      }
     },
     {
       "qid": "b5b63b160bdb11eba7f7acde48001122",
+      "question": "Where did Gigi Causey's husband graduate from?",
       "qtype": "compositional",
       "n_hops": 2,
       "gold": "Tisch",
@@ -4870,13 +6330,26 @@
           "path_len": null,
           "path_faithful": false
         },
-        "n_triples_total": 56,
-        "n_triples_used": 17
+        "n_triples_total": 45,
+        "n_triples_used": 1
       },
-      "question": "Where did Gigi Causey's husband graduate from?"
+      "hybrid": {
+        "contains_gold": 1.0,
+        "exact_match": 0.0,
+        "f1": 0.2222,
+        "abstained": false,
+        "answer": "Tisch School of the Arts of New York University",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "4b1b91720bde11eba7f7acde48001122",
+      "question": "What nationality is Geodeung Of Geumgwan Gaya's mother?",
       "qtype": "compositional",
       "n_hops": 2,
       "gold": "India",
@@ -4913,13 +6386,26 @@
           "path_len": null,
           "path_faithful": false
         },
-        "n_triples_total": 67,
-        "n_triples_used": 36
+        "n_triples_total": 63,
+        "n_triples_used": 12
       },
-      "question": "What nationality is Geodeung Of Geumgwan Gaya's mother?"
+      "hybrid": {
+        "contains_gold": 1.0,
+        "exact_match": 1.0,
+        "f1": 1.0,
+        "abstained": false,
+        "answer": "India",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "5bf96996085111ebbd58ac1f6bf848b6",
+      "question": "Which film was released earlier, Xenoa or Divorce Invitation?",
       "qtype": "comparison",
       "n_hops": 2,
       "gold": "Xenoa",
@@ -4956,13 +6442,26 @@
           "path_len": 0,
           "path_faithful": true
         },
-        "n_triples_total": 56,
-        "n_triples_used": 40
+        "n_triples_total": 58,
+        "n_triples_used": 6
       },
-      "question": "Which film was released earlier, Xenoa or Divorce Invitation?"
+      "hybrid": {
+        "contains_gold": 1.0,
+        "exact_match": 1.0,
+        "f1": 1.0,
+        "abstained": false,
+        "answer": "Xenoa",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 0,
+          "path_faithful": true
+        }
+      }
     },
     {
       "qid": "0458640a0bdd11eba7f7acde48001122",
+      "question": "What is the cause of death of Alex Matthiessen's father?",
       "qtype": "compositional",
       "n_hops": 2,
       "gold": "leukemia",
@@ -4982,7 +6481,7 @@
         "path": {
           "answer_in_graph": true,
           "path_found": true,
-          "path_len": 2,
+          "path_len": 1,
           "path_faithful": true
         },
         "n_triples_used": 2
@@ -4994,18 +6493,31 @@
         "abstained": true,
         "answer": "I don't know.",
         "path": {
-          "answer_in_graph": true,
-          "path_found": true,
-          "path_len": 1,
-          "path_faithful": true
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
         },
-        "n_triples_total": 79,
-        "n_triples_used": 21
+        "n_triples_total": 74,
+        "n_triples_used": 5
       },
-      "question": "What is the cause of death of Alex Matthiessen's father?"
+      "hybrid": {
+        "contains_gold": 1.0,
+        "exact_match": 0.0,
+        "f1": 0.6667,
+        "abstained": false,
+        "answer": "acute leukemia",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "94dd39d80bdd11eba7f7acde48001122",
+      "question": "What is the place of birth of Remigius Of Rouen's father?",
       "qtype": "compositional",
       "n_hops": 2,
       "gold": "Herstal",
@@ -5034,21 +6546,34 @@
         "contains_gold": 0.0,
         "exact_match": 0.0,
         "f1": 0.0,
-        "abstained": true,
-        "answer": "I don't know.",
+        "abstained": false,
+        "answer": "Rouen",
         "path": {
           "answer_in_graph": false,
           "path_found": false,
           "path_len": null,
           "path_faithful": false
         },
-        "n_triples_total": 61,
-        "n_triples_used": 21
+        "n_triples_total": 54,
+        "n_triples_used": 12
       },
-      "question": "What is the place of birth of Remigius Of Rouen's father?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": false,
+        "answer": "Rouen",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     },
     {
       "qid": "abc68a180bd911eba7f7acde48001122",
+      "question": "When did Lord Patrick Crichton-Stuart's father die?",
       "qtype": "compositional",
       "n_hops": 2,
       "gold": "22 January 1794",
@@ -5068,7 +6593,7 @@
         "path": {
           "answer_in_graph": true,
           "path_found": true,
-          "path_len": 2,
+          "path_len": 1,
           "path_faithful": true
         },
         "n_triples_used": 2
@@ -5076,22 +6601,35 @@
       "graph_extracted": {
         "contains_gold": 0.0,
         "exact_match": 0.0,
+        "f1": 0.8,
+        "abstained": false,
+        "answer": "January 1794",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 1,
+          "path_faithful": true
+        },
+        "n_triples_total": 61,
+        "n_triples_used": 11
+      },
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
         "f1": 0.0,
         "abstained": false,
-        "answer": "September",
+        "answer": "1817",
         "path": {
-          "answer_in_graph": false,
-          "path_found": false,
-          "path_len": null,
-          "path_faithful": false
-        },
-        "n_triples_total": 81,
-        "n_triples_used": 31
-      },
-      "question": "When did Lord Patrick Crichton-Stuart's father die?"
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 1,
+          "path_faithful": true
+        }
+      }
     },
     {
       "qid": "363279db08d011ebbd95ac1f6bf848b6",
+      "question": "Which film has the director who was born earlier, It'S A Joke, Son! or The Thirty Nine Steps (1978 Film)?",
       "qtype": "bridge_comparison",
       "n_hops": 4,
       "gold": "It'S A Joke, Son!",
@@ -5128,13 +6666,26 @@
           "path_len": 0,
           "path_faithful": true
         },
-        "n_triples_total": 80,
-        "n_triples_used": 38
+        "n_triples_total": 75,
+        "n_triples_used": 11
       },
-      "question": "Which film has the director who was born earlier, It'S A Joke, Son! or The Thirty Nine Steps (1978 Film)?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": false,
+        "answer": "The Thirty Nine Steps",
+        "path": {
+          "answer_in_graph": true,
+          "path_found": true,
+          "path_len": 0,
+          "path_faithful": true
+        }
+      }
     },
     {
       "qid": "bbccb00a08c211ebbd8cac1f6bf848b6",
+      "question": "Are both directors of films The Slayer (Film) and Moscow Heat from the same country?",
       "qtype": "bridge_comparison",
       "n_hops": 4,
       "gold": "yes",
@@ -5171,10 +6722,22 @@
           "path_len": null,
           "path_faithful": false
         },
-        "n_triples_total": 69,
-        "n_triples_used": 35
+        "n_triples_total": 66,
+        "n_triples_used": 12
       },
-      "question": "Are both directors of films The Slayer (Film) and Moscow Heat from the same country?"
+      "hybrid": {
+        "contains_gold": 0.0,
+        "exact_match": 0.0,
+        "f1": 0.0,
+        "abstained": false,
+        "answer": "no",
+        "path": {
+          "answer_in_graph": false,
+          "path_found": false,
+          "path_len": null,
+          "path_faithful": false
+        }
+      }
     }
   ],
   "by_system": {
@@ -5187,54 +6750,68 @@
       "contains_gold": 0.825,
       "exact_match": 0.825,
       "f1": 0.8431,
-      "path_faithful": 0.825,
+      "path_faithful": 0.8333,
       "answer_in_graph": 0.875
     },
     "graph_extracted": {
-      "contains_gold": 0.2833,
-      "exact_match": 0.2833,
-      "f1": 0.3019,
-      "path_faithful": 0.4917,
-      "answer_in_graph": 0.4917
+      "contains_gold": 0.3333,
+      "exact_match": 0.3167,
+      "f1": 0.3611,
+      "path_faithful": 0.475,
+      "answer_in_graph": 0.4833
+    },
+    "hybrid": {
+      "contains_gold": 0.375,
+      "exact_match": 0.3333,
+      "f1": 0.3919,
+      "path_faithful": 0.4417,
+      "answer_in_graph": 0.45
     }
   },
   "by_hops": {
     "2": {
       "text": 0.3895,
       "graph_gold": 0.8842,
-      "graph_extracted": 0.2105
+      "graph_extracted": 0.2632,
+      "hybrid": 0.3158
     },
     "4": {
       "text": 0.5417,
       "graph_gold": 0.625,
-      "graph_extracted": 0.5833
+      "graph_extracted": 0.625,
+      "hybrid": 0.625
     },
     "6": {
       "text": 0.0,
       "graph_gold": 0.0,
-      "graph_extracted": 0.0
+      "graph_extracted": 0.0,
+      "hybrid": 0.0
     }
   },
   "by_type": {
     "bridge_comparison": {
       "text": 0.4783,
       "graph_gold": 0.5652,
-      "graph_extracted": 0.5652
+      "graph_extracted": 0.5652,
+      "hybrid": 0.5652
     },
     "comparison": {
       "text": 0.7333,
       "graph_gold": 0.9,
-      "graph_extracted": 0.5667
+      "graph_extracted": 0.6667,
+      "hybrid": 0.6
     },
     "compositional": {
       "text": 0.3269,
       "graph_gold": 0.9231,
-      "graph_extracted": 0.0769
+      "graph_extracted": 0.0962,
+      "hybrid": 0.25
     },
     "inference": {
       "text": 0.0,
       "graph_gold": 0.7333,
-      "graph_extracted": 0.0
+      "graph_extracted": 0.1333,
+      "hybrid": 0.0667
     }
   },
   "counts_by_hops": {

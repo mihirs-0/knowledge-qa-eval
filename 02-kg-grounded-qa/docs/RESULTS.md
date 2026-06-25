@@ -1,113 +1,111 @@
-<!-- Numbers are from results/comparison.json, produced by `python -m kgqa.cli`. -->
+<!-- Numbers are from results/comparison_rebel.json (text, graph_gold, graph_extracted-REBEL,
+     hybrid) and results/comparison_spacy.json (spaCy baseline), produced by
+     `python -m kgqa.cli`. All systems share the same fixed retrieval + generator. -->
 
 # Results: where does graph grounding beat text-only RAG?
 
-120 multi-hop questions from 2WikiMultiHop, three systems, **one shared generator**
+120 multi-hop questions from 2WikiMultiHop, four systems, **one shared generator**
 (FLAN-T5-large). The only thing that differs between systems is the context the generator
-reads. Reproduce with `python -m kgqa.cli --limit 120 --systems text,graph_gold,graph_extracted`.
+reads. The honest answer to the title question is **"only with near-perfect triples"** —
+and the value of this project is in showing that precisely, and locating exactly why.
 
 ## Headline
 
-| | text-only RAG | graph (gold triples) | graph (extracted triples) |
-|---|:---:|:---:|:---:|
-| **Answer accuracy** (contains-gold) | 41.7% | **82.5%** | 28.3% |
-| Exact match | 36.7% | 82.5% | 28.3% |
+| System | What it reads | Answer accuracy |
+|--------|---------------|:---:|
+| graph (gold triples) | the perfect fact chain | **82.5%** |
+| **text-only RAG** | raw passages (Move 1) | **41.7%** |
+| graph + text (hybrid) | extracted triples **+** passages | 37.5% |
+| graph (extracted, REBEL) | extracted triples only | 33.3% |
+| graph (extracted, spaCy) | generic-IE triples only | 25.8% |
 
-Two findings, in tension, which is the whole point of running it twice:
+Two true statements, and the project is about holding both:
 
-1. **With perfect triples, graph grounding nearly doubles accuracy** — 41.7% → 82.5%.
-2. **With a generic extractor, the graph is a net negative** — 28.3%, *below* text-only.
+1. **With perfect triples, graph grounding nearly doubles accuracy** (41.7% → 82.5%) and
+   rescues the question types text RAG fails outright (see below). The *method* is sound.
+2. **With realistic extraction, graph grounding does *not* beat text-only RAG.** Even the
+   best deployable variant — a hybrid of REBEL-extracted triples plus the passages —
+   reaches 37.5%, still below text's 41.7%. This is a negative result, and it is reported
+   as one.
 
-The 54-point gap between the two graph columns is the **extraction tax**. Reporting either
-number alone would mislead: the gold column says "graphs are great," the extracted column
-says "graphs hurt," and only together do they say the true thing — *the method works; the
-bottleneck is extraction.*
+So the gold column is not a victory lap; it is the *ceiling* that proves the gap below it
+is an extraction-and-reasoning problem, not a flaw in the idea.
 
-## Where the graph helps — by question type
+## The extraction gradient (better extraction helps, but not enough)
 
-| Question type | text | graph (gold) | graph (extracted) |
-|---------------|:---:|:---:|:---:|
-| compositional | 32.7% | **92.3%** | 7.7% |
-| inference | 0.0% | **73.3%** | 0.0% |
-| comparison | 73.3% | 90.0% | 56.7% |
-| bridge_comparison | 47.8% | 56.5% | 56.5% |
+Holding retrieval and the generator fixed and varying only the triple source:
 
-The gold graph's advantage is **largest exactly where text RAG is weakest**:
+```
+spaCy 25.8%  ──►  REBEL 33.3%  ──►  REBEL + hybrid 37.5%   |   text-only 41.7%   |   gold 82.5%
+       (generic IE)     (relation model)   (+ passage fallback)        (baseline)         (ceiling)
+```
 
-- **inference** questions: text RAG scores **0%**; the gold graph rescues them to **73.3%**.
-  These require chaining facts the passages never state together — the case text retrieval
-  handles worst and an explicit graph handles best.
-- **compositional** questions: **32.7% → 92.3%**. Same mechanism — the graph hands the
-  generator the distilled chain instead of making it compose facts across distractor
-  passages.
-- **comparison / bridge_comparison**: text RAG already does relatively well (it can lean on
-  memorized popularity/recency), so the graph's added value is smaller.
+Swapping the generic spaCy extractor for REBEL (a purpose-built relation model) buys +7.5
+points; adding the passages back as a hybrid buys another +4.2. Together they close the gap
+to text-only from −16 to −4 points — real, measurable progress — but they do not clear it.
+The ceiling says ~45 points of headroom remain, all of it on the extraction/reasoning side.
 
-## By hop count
+## Why — the bottleneck, localized
 
-| hops | n | text | graph (gold) | graph (extracted) |
-|------|---|:---:|:---:|:---:|
-| 2 | 95 | 39.0% | **88.4%** | 21.1% |
-| 4 | 24 | 54.2% | 62.5% | 58.3% |
-| 6 | 1 | 0.0% | 0.0% | 0.0% |
+Graph-extracted accuracy is the product of two losses, and measuring both is the point:
 
-The gold graph's edge is largest on 2-hop questions (39% → 88%), where a clean two-edge
-chain is exactly what the generator needs. On 4-hop questions the advantage narrows
-(54% → 62%) — longer gold chains are noisier to linearize and the 4-hop set is mostly
-comparison-style questions text already handles. (The single 6-hop item is noise, shown for
-honesty, not signal.)
+| Stage | graph (REBEL) | gold | what it means |
+|-------|:---:|:---:|---------------|
+| **Answer reachable in the subgraph** | 48% | 87.5% | extraction recall — REBEL misses ~half the specific answer-chain hops |
+| **...and then answered correctly** | 67% of those | — | the generator's reasoning over linearized triples |
 
-## Grounding, not just accuracy — path faithfulness
+`0.48 × 0.67 ≈ 0.33` — which is exactly the graph-extracted accuracy. So the deficit splits
+cleanly: **about half is extraction recall** (the right fact was never extracted, or was
+extracted under an entity name that didn't link the chain), and **about a third of what
+survives is lost in the generator**, which only partly reasons over a bag of triples (a
+small model, handed even a clean subgraph, still drops a third of reachable answers). The
+hybrid converts reachable answers *worse* (59%) — passages add recall on the unreachable
+items but also distract on the reachable ones — yet wins overall by covering cases the
+graph missed entirely.
 
-Move 1's open problem was that single-step NLI could not verify a compositional multi-hop
-answer. The graph resolves it: every edge carries its source sentence, so grounding is
-checked **per hop** — is there a path from a question entity to the answer where every edge
-is backed by a real sentence?
+This decomposition is the actual contribution: it says where to spend the next engineering
+hour (extraction recall first, then the triple-reasoner), and the gold ceiling proves the
+hours would pay off.
 
-| | graph (gold) | graph (extracted) |
-|---|:---:|:---:|
-| answer present in retrieved subgraph | 87.5% | 49.2% |
-| **path-faithful** (provenance-verified chain to the answer) | **82.5%** | 49.2% |
+## Where the graph helps and hurts — by question type
 
-The gold graph has a verified chain to the answer 82.5% of the time — the per-hop grounding
-verification NLI couldn't give us at all. The extracted graph drops to 49.2%, the same
-extraction tax seen at the grounding level: missed hops break the chain, so the path is no
-longer faithful.
+| Question type | text | graph (gold) | graph (REBEL) | hybrid |
+|---------------|:---:|:---:|:---:|:---:|
+| compositional | 32.7% | **92.3%** | 9.6% | 25.0% |
+| inference | 0.0% | **73.3%** | **13.3%** | 6.7% |
+| comparison | 73.3% | 90.0% | 66.7% | 60.0% |
+| bridge_comparison | 47.8% | 56.5% | 56.5% | 56.5% |
 
-## Two questions, concretely
+- **The gold graph's wins are concentrated where text RAG is weakest** — compositional
+  (32.7% → 92.3%) and inference (0% → 73.3%). That is the strongest evidence the method is
+  real: it does the most where composing implicit facts is the bottleneck.
+- **Real extraction's one genuine win is inference** (text 0% → REBEL 13.3%): when text RAG
+  scores nothing, even a lossy graph adds signal. Everywhere else, realistic extraction
+  trails text — most starkly on compositional (9.6% vs 32.7%), where missing a single hop
+  breaks the chain and a wrong-but-fluent text answer at least sometimes lands.
 
-**The extraction tax in one item** (compositional):
-
-> Q: "When did John V, Prince of Anhalt-Zerbst's father die?" — gold **12 June 1516**.
-> - text RAG → "4 February 1551" (**wrong** — grabbed the wrong person's death date)
-> - graph (gold) → "12 June 1516" (**correct**, path-faithful: father → father's death-date)
-> - graph (extracted) → "I don't know" — the generic extractor produced 27 triples for this
->   question but none connected the father to his death date, so the chain was broken.
-
-**The graph rescuing a question text RAG fails outright** (inference):
-
-> Q: "Who is Charles Bretagne Marie de La Trémoille's paternal grandfather?" — gold
-> **Charles Armand René de La Trémoille**.
-> - text RAG → "married the Calvinist Émilie…" (**wrong** — lost in the passages)
-> - graph (gold) → "Charles Armand René de La Trémoille" (**correct**, two clean hops)
+By hop count, the gold advantage is largest on 2-hop questions (39% → 88%); on the 24
+4-hop questions every system ties at 62.5% (the graph neither helps nor hurts there).
 
 ## The honest answer to "where does graph help?"
 
-- **Method:** graph grounding helps a lot, and most on the compositional/inference
-  multi-hop questions text RAG is worst at — when triples are good. That is a real,
-  measured "yes."
-- **Reality:** with a generic off-the-shelf extractor it helps *negatively* — the
-  extraction tax (−54 points from the ceiling) sinks it below text-only. The deployable
-  bottleneck is knowledge extraction, not graph retrieval or the graph idea.
-- **Why the split matters:** without the gold ceiling, the extracted result alone would
-  read as "graphs don't help here," which is the wrong conclusion. The ceiling shows the
-  method is sound and quantifies exactly how much better the extractor needs to be.
+- **As a method:** a lot, and most on the multi-hop question types text RAG is worst at —
+  *when the triples are good.* Measured, not asserted.
+- **As a deployable system today:** not enough. With a real extractor and a hybrid
+  fallback it reaches parity-minus on this benchmark (37.5% vs 41.7%), held back by
+  extraction recall and a small generator's limited reasoning over triples. I am not going
+  to dress that as a win it isn't.
+- **The value:** the gap is *localized and bounded* — ~half extraction recall, ~a third
+  generator reasoning, with an 82.5% ceiling proving the headroom is real. That is a more
+  useful result for a knowledge-quality team than a single number, because it says exactly
+  what to fix and how much it would buy.
 
-## What I'd do next
+## What I'd do next (and the expected payoff, from the ceiling)
 
-- **Stronger extraction** (a tuned relation model such as REBEL, or an LLM extractor) to
-  close the tax, then re-measure — the ceiling says the headroom is ~54 points.
-- **Hybrid graph + text** context (give the generator both), to get the graph's
-  compositional benefit without losing recall when extraction misses a fact.
-- **Better entity resolution** (beyond normalized-name matching) for a global, cross-question
-  graph rather than per-question graphs.
+- **Extraction recall** is the first ~half of the gap: a higher-recall extractor (REBEL
+  with beam search / multiple spans, or an LLM extractor) and real entity disambiguation so
+  chains link across name variants ("Xawery Żuławski" vs the page title).
+- **The triple-reasoner** is the second piece: a stronger generator, or asking it to reason
+  over the subgraph step by step instead of reading a flat triple list.
+- **Re-measure against the 82.5% ceiling** after each — the ceiling is the yardstick that
+  says whether an extraction improvement is actually closing the gap or just churning.

@@ -23,7 +23,7 @@ from groundedrag.config import Config
 from groundedrag.eval.metrics import score_answer
 from groundedrag.schema import QAExample
 
-from ..answer.pipeline import GraphGroundedQA, TextRAG
+from ..answer.pipeline import GraphGroundedQA, HybridQA, TextRAG
 from .path_faithfulness import path_faithfulness
 
 
@@ -48,8 +48,10 @@ def run_comparison(examples, config: Config, systems=("text", "graph_gold"), ext
     from groundedrag.generate.generator import Seq2SeqGenerator
 
     generator = Seq2SeqGenerator(config.generator)          # shared across all systems
-    text_rag = TextRAG(config, generator) if "text" in systems else None
+    needs_text = "text" in systems or "hybrid" in systems
+    text_rag = TextRAG(config, generator) if needs_text else None
     graph_qa = GraphGroundedQA(generator) if any(s.startswith("graph") for s in systems) else None
+    hybrid = HybridQA(generator, text_rag) if "hybrid" in systems else None
 
     per_item, t0 = [], time.time()
     for i, ex in enumerate(examples, start=1):
@@ -76,6 +78,13 @@ def run_comparison(examples, config: Config, systems=("text", "graph_gold"), ext
             sc["n_triples_used"] = len(sub)
             row["graph_extracted"] = sc
 
+        if "hybrid" in systems:
+            triples = extractor(ex) if extractor else []
+            ans, sub = hybrid.answer(ex.question, ex.passages, triples)
+            sc = _score(ans, qa)
+            sc["path"] = path_faithfulness(ex.question, ex.answer, sub)
+            row["hybrid"] = sc
+
         per_item.append(row)
         if progress and (i % 10 == 0 or i == len(examples)):
             print(f"  [{i}/{len(examples)}] {i/(time.time()-t0+1e-9):.1f} q/s", file=sys.stderr, flush=True)
@@ -93,15 +102,12 @@ def _aggregate(per_item, systems) -> dict:
         "f1": _agg([r[s]["f1"] for r in per_item if s in r]),
     } for s in systems}
 
-    # Path faithfulness for the graph systems.
+    # Path faithfulness for any system that carries a subgraph (graph_* and hybrid).
     for s in systems:
-        if s.startswith("graph"):
-            by_system[s]["path_faithful"] = _agg(
-                [1.0 if r[s]["path"]["path_faithful"] else 0.0 for r in per_item if s in r]
-            )
-            by_system[s]["answer_in_graph"] = _agg(
-                [1.0 if r[s]["path"]["answer_in_graph"] else 0.0 for r in per_item if s in r]
-            )
+        rows = [r for r in per_item if s in r and "path" in r[s]]
+        if rows:
+            by_system[s]["path_faithful"] = _agg([1.0 if r[s]["path"]["path_faithful"] else 0.0 for r in rows])
+            by_system[s]["answer_in_graph"] = _agg([1.0 if r[s]["path"]["answer_in_graph"] else 0.0 for r in rows])
 
     hop_buckets = sorted({r["n_hops"] for r in per_item})
     by_hops = {

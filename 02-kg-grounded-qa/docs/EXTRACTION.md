@@ -59,6 +59,34 @@ Every extracted triple keeps its source sentence, exactly like the gold triples,
 same path-faithfulness check applies — the extracted graph is held to the same grounding
 standard as the gold one.
 
+### Stronger extraction: REBEL (`extract/rebel_ie.py`)
+
+A generic dependency parser is the wrong tool if the goal is a *deployable* graph, so the
+project also runs a purpose-built relation extractor — **REBEL** (`Babelscape/rebel-large`),
+a seq2seq model that reads a sentence and emits `(subject, relation, object)` triples with
+relations drawn from a Wikidata-style schema. Where spaCy produces noisy verb-phrase
+relations ("direct by", "be"), REBEL produces clean typed relations ("director",
+"publication date", "author", "child"), which is exactly what the downstream generator and
+the entity-linked subgraph retrieval want.
+
+Two implementation details:
+
+- **Per-sentence with provenance.** REBEL is run on individual sentences (batched, greedy
+  decoding to keep CPU wall-clock down), so each triple's provenance is the exact sentence
+  it came from — path-faithfulness stays honest.
+- **Cached.** REBEL extraction is the slow step and is independent of the generator, so it
+  is run once and cached to disk (`extract/cache.py`). The cache is built with only REBEL
+  in memory — never alongside FLAN-T5-large — and makes the comparison itself instant to
+  re-run.
+
+The two extractors are reported side by side against the gold ceiling, giving three
+extraction levels — **gold** (perfect, 82.5%), **REBEL** (a real relation model, 33.3%
+alone / 37.5% in a text hybrid), **spaCy** (a generic baseline, 25.8%). The spread is the
+lesson: better extraction moves the deployable number up (25.8 → 33.3 → 37.5) but does not,
+on this benchmark, lift it past text-only RAG's 41.7%. Extraction recall is the larger
+half of the remaining gap — REBEL still leaves only ~48% of answers reachable in the
+subgraph, versus 87.5% for gold. See [RESULTS.md](RESULTS.md) for the full decomposition.
+
 ## Why the tax is the interesting number
 
 A perfect-triple graph that aces the benchmark proves the *method*. A generic-extractor

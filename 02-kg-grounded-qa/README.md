@@ -26,25 +26,29 @@ quality?* The result is the measured comparison, whichever way it falls — incl
 "helps a lot with perfect triples, much less with a generic extractor," which is what the
 data shows.
 
-The experiment runs **three systems on the same questions with the same generator**
+The experiment runs **four systems on the same questions with the same generator**
 (FLAN-T5-large), so any difference is the context representation, not the model:
 
-| System | Context the generator reads |
-|--------|------------------------------|
-| `text` | raw passages, dense-retrieved + reranked (Move 1) |
-| `graph_gold` | subgraph from 2Wiki's **gold** triples — the ceiling |
-| `graph_extracted` | subgraph from triples **extracted** from the passages — the real number |
+| System | Context the generator reads | Accuracy |
+|--------|------------------------------|:---:|
+| `graph_gold` | subgraph from 2Wiki's **gold** triples — the ceiling | **82.5%** |
+| `text` | raw passages, dense-retrieved + reranked (Move 1) | 41.7% |
+| `hybrid` | extracted triples **+** passages — the best deployable variant | 37.5% |
+| `graph_extracted` | subgraph from REBEL-extracted triples only | 33.3% |
 
-The `graph_gold` − `graph_extracted` gap is the **extraction tax**. Running both is the
-move that signals taste: without the gold ceiling you cannot tell "graph grounding doesn't
-help" from "my extractor is bad."
+**The honest result is a negative one, and it's reported as one:** with realistic
+extraction, graph grounding does *not* beat text-only RAG (37.5% vs 41.7%). It wins only
+with near-perfect triples (82.5%). What makes that worth showing is the **gold ceiling**,
+which proves the gap is an extraction/reasoning problem and not a flaw in the idea, and a
+clean **decomposition of the bottleneck**: graph-extracted accuracy = *answer reachable in
+the subgraph* (48%, vs gold's 87.5%) × *generator answers it correctly* (67%) ≈ 33%. About
+half the deficit is extraction recall, about a third is the small generator's reasoning
+over triples — and the ceiling bounds the headroom at ~45 points.
 
-**Results table (overall, by hop, by question type, plus path-faithfulness):**
-[**docs/RESULTS.md**](docs/RESULTS.md). The headline is large and honest in both
-directions — graph grounding with perfect triples helps enormously on the compositional
-multi-hop questions text RAG struggles with, and a generic off-the-shelf extractor pays a
-steep tax that quantifies exactly how much engineering stands between the method and a
-deployable system.
+Full tables (overall, by hop, by type, the extraction gradient spaCy→REBEL→hybrid, and
+path-faithfulness): [**docs/RESULTS.md**](docs/RESULTS.md). The discipline throughout: the
+measured comparison is the result, whichever way it falls — and here it falls on "the
+method works, realistic extraction doesn't beat text RAG yet, and here is exactly why."
 
 ---
 
@@ -72,10 +76,20 @@ pip install -r 02-kg-grounded-qa/requirements.txt
 python -m spacy download en_core_web_sm
 
 cd 02-kg-grounded-qa
-PYTHONPATH=../01-grounded-rag-qa/src:src python -m kgqa.cli \
-    --limit 120 --systems text,graph_gold,graph_extracted \
-    --out results/comparison.json
+export PYTHONPATH=../01-grounded-rag-qa/src:src
+
+# 1. extract triples once with REBEL and cache them (slow step, generator not loaded)
+python -m kgqa.cli --build-cache --limit 120 --rebel-cache results/rebel_triples.json
+
+# 2. run the comparison (instant extraction from cache); --extractor spacy for the baseline
+python -m kgqa.cli --limit 120 --systems text,graph_gold,graph_extracted,hybrid \
+    --extractor rebel --out results/comparison_rebel.json
 ```
+
+Four systems: `text` (Move 1 RAG), `graph_gold` (ceiling), `graph_extracted` (graph alone,
+real REBEL triples), and `hybrid` (graph **+** text — the deployable system). Extractor is
+pluggable (`--extractor spacy|rebel`); the cache is committed, so the comparison reproduces
+without re-running REBEL.
 
 Tests (synthetic triples + spaCy, no generator, fast):
 

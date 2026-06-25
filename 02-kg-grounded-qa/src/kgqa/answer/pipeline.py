@@ -22,14 +22,15 @@ from .linearize import linearize
 
 
 class GraphGroundedQA:
-    def __init__(self, generator, hops: int = 3):
+    def __init__(self, generator, hops: int = 2, max_triples: int = 12):
         self.generator = generator
         self.hops = hops
+        self.max_triples = max_triples
 
     def answer(self, question: str, triples: list[Triple]) -> tuple[Answer, list[Triple]]:
         """Returns the answer and the subgraph triples it was given (for path-faithfulness)."""
         graph = build_graph(triples)
-        subgraph = retrieve_subgraph(question, graph, hops=self.hops)
+        subgraph = retrieve_subgraph(question, graph, hops=self.hops, max_triples=self.max_triples)
         contexts = linearize(subgraph)
         answer = self.generator.generate(question, contexts)
         return answer, subgraph
@@ -67,3 +68,31 @@ class TextRAG:
     def answer(self, question: str, passages: list[Passage]) -> Answer:
         contexts = self._retrieve(question, passages)
         return self.generator.generate(question, contexts)
+
+
+class HybridQA:
+    """Graph + text: give the generator the extracted subgraph *and* the retrieved passages.
+
+    This is the deployable system. Graph-only answering wins on compositional questions but
+    loses whenever extraction drops a hop (no fact, no answer). Text-only is the opposite —
+    robust recall, weak composition. Feeding both means the distilled triples carry the
+    multi-hop chain when extraction got it, and the passages are still there as a fallback
+    when it didn't — so the hybrid should never have *less* than text-only to work with.
+    """
+
+    def __init__(self, generator, text_rag: "TextRAG", hops: int = 2,
+                 max_triples: int = 8, max_passages: int = 4):
+        self.generator = generator
+        self.text_rag = text_rag
+        self.hops = hops
+        self.max_triples = max_triples
+        self.max_passages = max_passages
+
+    def answer(self, question: str, passages: list[Passage], triples: list[Triple]):
+        graph = build_graph(triples)
+        subgraph = retrieve_subgraph(question, graph, hops=self.hops, max_triples=self.max_triples)
+        triple_ctx = linearize(subgraph)
+        text_ctx = self.text_rag._retrieve(question, passages)[: self.max_passages]
+        # Triples first (distilled, high-value), then passages (recall fallback).
+        answer = self.generator.generate(question, triple_ctx + text_ctx)
+        return answer, subgraph

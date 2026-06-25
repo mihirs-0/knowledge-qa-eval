@@ -80,3 +80,15 @@ def test_extractor_pulls_directed_by():
     # The participial "directed by" relation should be recovered, attributed to the film.
     assert any(t.relation.endswith("by") and "greville" in t.object.lower()
                and "beat girl" in t.subject.lower() for t in triples)
+
+
+def test_rebel_output_parser():
+    # REBEL emits `<triplet> SUBJECT <subj> OBJECT <obj> RELATION`; the parser must recover
+    # (subject, relation, object) in that order. Pure decoding logic, no model needed.
+    from kgqa.extract.rebel_ie import parse_triplets
+
+    decoded = ("<s><triplet> Polish-Russian War <subj> Xawery Zulawski <obj> director "
+               "<triplet> Xawery Zulawski <subj> Malgorzata Braunek <obj> mother</s>")
+    triples = parse_triplets(decoded)
+    assert ("Polish-Russian War", "director", "Xawery Zulawski") in triples
+    assert ("Xawery Zulawski", "mother", "Malgorzata Braunek") in triples
